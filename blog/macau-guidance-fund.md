@@ -60,13 +60,13 @@
 
 ## 内链
 
-- [机构名录](https://ai.capy-ai.workers.dev/space)
+- [机构名录](https://capy.top/space)
 
-- [出手时间线](https://ai.capy-ai.workers.dev/space#timeline)
+- [出手时间线](https://capy.top/space#timeline)
 
-- [资本信号](https://ai.capy-ai.workers.dev/space#signals)
+- [资本信号](https://capy.top/space#signals)
 
-- [博客全站](https://ai.capy-ai.workers.dev/blog/)
+- [博客全站](https://capy.top/blog/)
 
 ## 数据口径说明
 
@@ -82,4 +82,4 @@
 
 ---
 
-原文：[https://ai.capy-ai.workers.dev/blog/macau-guidance-fund](https://ai.capy-ai.workers.dev/blog/macau-guidance-fund)
+原文：[https://capy.top/blog/macau-guidance-fund](https://capy.top/blog/macau-guidance-fund)

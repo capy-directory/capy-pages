@@ -51,13 +51,13 @@ Helsing 的 10 家共投机构里，CPP Investments 是加拿大养老金，JPMo
 
 ## 内链
 
-- [机构名录](https://ai.capy-ai.workers.dev/space)
+- [机构名录](https://capy.top/space)
 
-- [出手时间线](https://ai.capy-ai.workers.dev/space#timeline)
+- [出手时间线](https://capy.top/space#timeline)
 
-- [资本信号](https://ai.capy-ai.workers.dev/space#signals)
+- [资本信号](https://capy.top/space#signals)
 
-- [博客全站](https://ai.capy-ai.workers.dev/blog/)
+- [博客全站](https://capy.top/blog/)
 
 ## 数据口径说明
 
@@ -71,8 +71,8 @@ Helsing 的 10 家共投机构里，CPP Investments 是加拿大养老金，JPMo
 
 - [https://dronehub.ai/blog/european-defense-drone-investment-landscape](https://dronehub.ai/blog/european-defense-drone-investment-landscape)
 
-- 时间线原文链接见 [Capy 时间线](https://ai.capy-ai.workers.dev/space#timeline)。
+- 时间线原文链接见 [Capy 时间线](https://capy.top/space#timeline)。
 
 ---
 
-原文：[https://ai.capy-ai.workers.dev/blog/helsing](https://ai.capy-ai.workers.dev/blog/helsing)
+原文：[https://capy.top/blog/helsing](https://capy.top/blog/helsing)

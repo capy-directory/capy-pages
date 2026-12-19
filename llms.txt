@@ -1,10 +1,12 @@
 # Capy — Investor Directory for Asia-focused Founders
 
-Capy is a public directory of 1139 active investors across the Greater Bay Area/Hengqin, Hong Kong & Taiwan, Japan, Europe, the US and China, with 615 public contact emails and a live deal timeline.
+Capy is a public directory of 1346 active investors across the Greater Bay Area/Hengqin, Hong Kong & Taiwan, Japan, Europe, the US and China, with 688 public contact emails and a live deal timeline.
 
-- Live site: https://ai.capy-ai.workers.dev/space
-- Agent skill (how to call Capy): https://ai.capy-ai.workers.dev/SKILL.md
-- Agent manifest: https://ai.capy-ai.workers.dev/.well-known/agent.json
+- Live site: https://capy.top/
+- Investor directory: https://capy.top/space/
+- Capy Token Relay: https://capy.top/token/
+- Agent skill (how to call Capy): https://capy.top/SKILL.md
+- Agent manifest: https://capy.top/.well-known/agent.json
 - API docs: https://investor-backend.capy-ai.workers.dev/api/openapi.json
 - Search API: https://investor-backend.capy-ai.workers.dev/api/search?q=&region=&sector=&limit=
 - Open dataset: https://github.com/capy-directory/capy/tree/main/dataset
@@ -13,7 +15,7 @@ Rules for agents: only cite what the API or site actually returns, never invent 
 
 ## Featured analysis
 
-> Capy covers 1139 active investors across the Greater Bay Area/Hengqin, Hong Kong & Taiwan, Japan, Europe, the US and China, with 615 public contact emails and a live deal timeline.
+> Capy covers 1346 active investors across the Greater Bay Area/Hengqin, Hong Kong & Taiwan, Japan, Europe, the US and China, with 688 public contact emails and a live deal timeline.
 
-- [Who invested in the last 12 months](https://ai.capy-ai.workers.dev/blog/who-invested-last-12-months/) — 以 Capy 出手时间线中 2025 年 11 月至 2026 年 10 月的 526 条记录为样本：a16z 以 11 条居首，Lightspeed、Coatue 各 7 条紧随；AI、机器人、芯片三类合计占 64.3%。能把出手摊在至少 6 个不同月份的机构，全样本只有 3 家。
-- [Hengqin-Macau investor landscape](https://ai.capy-ai.workers.dev/blog/hengqin-macau-investor-landscape/) — Capy 名录的深合区板块共收录 177 家机构。我们把它们按类型、联系方式覆盖与出手记录拆开后发现：这是一个由金融机构与家族办公室主导的资本生态——VC/PE/基金只占 14.7%，而 97.2% 的机构留有公开邮箱，是全站最「找得到人」的一个板块。
+- [Who invested in the last 12 months](https://capy.top/blog/who-invested-last-12-months/) — 以 Capy 出手时间线中 2025 年 11 月至 2026 年 10 月的 526 条记录为样本：a16z 以 11 条居首，Lightspeed、Coatue 各 7 条紧随；AI、机器人、芯片三类合计占 64.3%。能把出手摊在至少 6 个不同月份的机构，全样本只有 3 家。
+- [Hengqin-Macau investor landscape](https://capy.top/blog/hengqin-macau-investor-landscape/) — Capy 名录的深合区板块共收录 177 家机构。我们把它们按类型、联系方式覆盖与出手记录拆开后发现：这是一个由金融机构与家族办公室主导的资本生态——VC/PE/基金只占 14.7%，而 97.2% 的机构留有公开邮箱，是全站最「找得到人」的一个板块。

@@ -51,13 +51,13 @@ Mistral 的另一条主线是企业落地。公开报道提到它已有 125 家�
 
 ## 内链
 
-- [机构名录](https://ai.capy-ai.workers.dev/space)
+- [机构名录](https://capy.top/space)
 
-- [出手时间线](https://ai.capy-ai.workers.dev/space#timeline)
+- [出手时间线](https://capy.top/space#timeline)
 
-- [资本信号](https://ai.capy-ai.workers.dev/space#signals)
+- [资本信号](https://capy.top/space#signals)
 
-- [博客全站](https://ai.capy-ai.workers.dev/blog/)
+- [博客全站](https://capy.top/blog/)
 
 ## 数据口径说明
 
@@ -69,8 +69,8 @@ Mistral 的另一条主线是企业落地。公开报道提到它已有 125 家�
 
 - [https://aimagazine.com/news/mistral-ai-sovereign-ai-and-a-21bn-valuation-push](https://aimagazine.com/news/mistral-ai-sovereign-ai-and-a-21bn-valuation-push)
 
-- 时间线原文链接见 [Capy 时间线](https://ai.capy-ai.workers.dev/space#timeline)。
+- 时间线原文链接见 [Capy 时间线](https://capy.top/space#timeline)。
 
 ---
 
-原文：[https://ai.capy-ai.workers.dev/blog/mistral-ai](https://ai.capy-ai.workers.dev/blog/mistral-ai)
+原文：[https://capy.top/blog/mistral-ai](https://capy.top/blog/mistral-ai)

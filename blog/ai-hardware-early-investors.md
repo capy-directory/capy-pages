@@ -92,8 +92,8 @@
 
 ## 回到名录
 
-在 Capy（[https://ai.capy-ai.workers.dev/space](https://ai.capy-ai.workers.dev/space) ）的关系图切到「硬件 / 机器人」赛道视图，可看到本文项目的共投关系全图；名录中可按机构名逐家查公开邮箱与简介，时间线中可按项目名查每一笔记录的来源链接。
+在 Capy（[https://capy.top/space](https://capy.top/space) ）的关系图切到「硬件 / 机器人」赛道视图，可看到本文项目的共投关系全图；名录中可按机构名逐家查公开邮箱与简介，时间线中可按项目名查每一笔记录的来源链接。
 
 ---
 
-原文：[https://ai.capy-ai.workers.dev/blog/ai-hardware-early-investors](https://ai.capy-ai.workers.dev/blog/ai-hardware-early-investors)
+原文：[https://capy.top/blog/ai-hardware-early-investors](https://capy.top/blog/ai-hardware-early-investors)

@@ -62,13 +62,13 @@ Cognition 是专业开发者路线，Cursor 是 Agent 编排路线，Replit 是�
 
 ## 内链
 
-- [机构名录](https://ai.capy-ai.workers.dev/space)
+- [机构名录](https://capy.top/space)
 
-- [出手时间线](https://ai.capy-ai.workers.dev/space#timeline)
+- [出手时间线](https://capy.top/space#timeline)
 
-- [资本信号](https://ai.capy-ai.workers.dev/space#signals)
+- [资本信号](https://capy.top/space#signals)
 
-- [博客全站](https://ai.capy-ai.workers.dev/blog/)
+- [博客全站](https://capy.top/blog/)
 
 ## 数据口径说明
 
@@ -86,8 +86,8 @@ Cognition 是专业开发者路线，Cursor 是 Agent 编排路线，Replit 是�
 
 - [https://lapaasvoice.com/cursor-launch-cursor-3/](https://lapaasvoice.com/cursor-launch-cursor-3/)
 
-- 时间线原文链接见 [Capy 时间线](https://ai.capy-ai.workers.dev/space#timeline)。
+- 时间线原文链接见 [Capy 时间线](https://capy.top/space#timeline)。
 
 ---
 
-原文：[https://ai.capy-ai.workers.dev/blog/coding-agents](https://ai.capy-ai.workers.dev/blog/coding-agents)
+原文：[https://capy.top/blog/coding-agents](https://capy.top/blog/coding-agents)

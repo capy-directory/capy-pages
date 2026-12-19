@@ -55,13 +55,13 @@ Skild 的 22 家共投机构里，软银是领投方之一。软银同时在布�
 
 ## 内链
 
-- [机构名录](https://ai.capy-ai.workers.dev/space)
+- [机构名录](https://capy.top/space)
 
-- [出手时间线](https://ai.capy-ai.workers.dev/space#timeline)
+- [出手时间线](https://capy.top/space#timeline)
 
-- [资本信号](https://ai.capy-ai.workers.dev/space#signals)
+- [资本信号](https://capy.top/space#signals)
 
-- [博客全站](https://ai.capy-ai.workers.dev/blog/)
+- [博客全站](https://capy.top/blog/)
 
 ## 数据口径说明
 
@@ -75,8 +75,8 @@ Skild 的 22 家共投机构里，软银是领投方之一。软银同时在布�
 
 - [https://valueaddvc.com/blog/top-physical-ai-companies-by-valuation-2026-prometheus-figure-skild](https://valueaddvc.com/blog/top-physical-ai-companies-by-valuation-2026-prometheus-figure-skild)
 
-- 时间线原文链接见 [Capy 时间线](https://ai.capy-ai.workers.dev/space#timeline)。
+- 时间线原文链接见 [Capy 时间线](https://capy.top/space#timeline)。
 
 ---
 
-原文：[https://ai.capy-ai.workers.dev/blog/skild-ai](https://ai.capy-ai.workers.dev/blog/skild-ai)
+原文：[https://capy.top/blog/skild-ai](https://capy.top/blog/skild-ai)

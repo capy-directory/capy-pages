@@ -20,15 +20,15 @@
 
 ## 链接
 
-- [名单主页](https://ai.capy-ai.workers.dev/space)
-- [Sitemap](https://ai.capy-ai.workers.dev/sitemap.xml)
+- [名单主页](https://capy.top/space)
+- [Sitemap](https://capy.top/sitemap.xml)
 
 ## 博客（数据解读）
 
-- [Capy 博客](https://ai.capy-ai.workers.dev/blog)：把名录与出手时间线里已核验的数据写成可回溯的解读文章，数据截至 2026-10-24。
-- [深合区（横琴·澳门）创投机构全景：177 家里，真正的 VC 只占七分之一](https://ai.capy-ai.workers.dev/blog/hengqin-macau-investor-landscape)
-- [从 1057 条出手记录看最近一年：谁在出手，谁在持续出手](https://ai.capy-ai.workers.dev/blog/who-invested-last-12-months)
-- [AI 硬件早期机构图谱：162 条出手里，谁在投早、谁在共投](https://ai.capy-ai.workers.dev/blog/ai-hardware-early-investors)
+- [Capy 博客](https://capy.top/blog)：把名录与出手时间线里已核验的数据写成可回溯的解读文章，数据截至 2026-10-24。
+- [深合区（横琴·澳门）创投机构全景：177 家里，真正的 VC 只占七分之一](https://capy.top/blog/hengqin-macau-investor-landscape)
+- [从 1057 条出手记录看最近一年：谁在出手，谁在持续出手](https://capy.top/blog/who-invested-last-12-months)
+- [AI 硬件早期机构图谱：162 条出手里，谁在投早、谁在共投](https://capy.top/blog/ai-hardware-early-investors)
 
 ## Open dataset
 
@@ -36,4 +36,4 @@
 
 - GitHub 数据集：https://github.com/404bitcoin/capy/tree/main/dataset （firms.csv / deals.csv 及 JSON 版）
 - Zenodo 记录：https://zenodo.org/records/23598112 ，DOI：10.5281/zenodo.23598112
-- 许可：CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；引用时请注明来源并回链本站 https://ai.capy-ai.workers.dev/space
+- 许可：CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；引用时请注明来源并回链本站 https://capy.top/space

@@ -75,8 +75,8 @@ Capy 名录的深合区板块共收录 177 家机构。我们把它们按类型�
 
 ## 回到名录
 
-在 Capy 名录（[https://ai.capy-ai.workers.dev/space](https://ai.capy-ai.workers.dev/space) ）打开「深合区」地区页，可逐家查看这 177 家机构的类型、简介与公开邮箱，并按类型继续筛选；其出手记录可在站内时间线中按机构名检索。
+在 Capy 名录（[https://capy.top/space](https://capy.top/space) ）打开「深合区」地区页，可逐家查看这 177 家机构的类型、简介与公开邮箱，并按类型继续筛选；其出手记录可在站内时间线中按机构名检索。
 
 ---
 
-原文：[https://ai.capy-ai.workers.dev/blog/hengqin-macau-investor-landscape](https://ai.capy-ai.workers.dev/blog/hengqin-macau-investor-landscape)
+原文：[https://capy.top/blog/hengqin-macau-investor-landscape](https://capy.top/blog/hengqin-macau-investor-landscape)

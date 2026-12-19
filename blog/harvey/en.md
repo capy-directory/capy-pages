@@ -53,13 +53,13 @@ General models will dilute vertical models’ differentiation, but workflow dept
 
 ## Internal links
 
-- [Directory](https://ai.capy-ai.workers.dev/space)
+- [Directory](https://capy.top/space)
 
-- [Deal timeline](https://ai.capy-ai.workers.dev/space#timeline)
+- [Deal timeline](https://capy.top/space#timeline)
 
-- [Signals](https://ai.capy-ai.workers.dev/space#signals)
+- [Signals](https://capy.top/space#signals)
 
-- [All Signals](https://ai.capy-ai.workers.dev/blog/)
+- [All Signals](https://capy.top/blog/)
 
 ## Data notes
 
@@ -73,8 +73,8 @@ All figures in this article come from the Capy timeline: 15 Harvey rows in-windo
 
 - [https://techcrunch.com/2026/09/09/harvey-hits-15-5b-valuation-months-after-reaching-11b/](https://techcrunch.com/2026/09/09/harvey-hits-15-5b-valuation-months-after-reaching-11b/)
 
-- For the original timeline links, see the [Capy timeline](https://ai.capy-ai.workers.dev/space#timeline).
+- For the original timeline links, see the [Capy timeline](https://capy.top/space#timeline).
 
 ---
 
-Original article：[https://ai.capy-ai.workers.dev/blog/harvey/en/](https://ai.capy-ai.workers.dev/blog/harvey/en/)
+Original article：[https://capy.top/blog/harvey/en/](https://capy.top/blog/harvey/en/)

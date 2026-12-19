@@ -76,8 +76,8 @@ Within this window, 2026-09 alone accounts for 135 records, while 2026-04 has on
 
 ## Back to the directory
 
-In the timeline view of the Capy directory ([https://ai.capy-ai.workers.dev/space](https://ai.capy-ai.workers.dev/space)), you can open the source link of each of these 526 records one by one; in the relationship graph and the hot list, you can see the co-investment relationships these deals form between projects; the public emails of the institutions mentioned are listed in their directory entries (entries without one are explicitly marked as undisclosed).
+In the timeline view of the Capy directory ([https://capy.top/space](https://capy.top/space)), you can open the source link of each of these 526 records one by one; in the relationship graph and the hot list, you can see the co-investment relationships these deals form between projects; the public emails of the institutions mentioned are listed in their directory entries (entries without one are explicitly marked as undisclosed).
 
 ---
 
-Original article：[https://ai.capy-ai.workers.dev/blog/who-invested-last-12-months/en/](https://ai.capy-ai.workers.dev/blog/who-invested-last-12-months/en/)
+Original article：[https://capy.top/blog/who-invested-last-12-months/en/](https://capy.top/blog/who-invested-last-12-months/en/)

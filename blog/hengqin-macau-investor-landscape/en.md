@@ -64,8 +64,8 @@ Reconciling the directory with the deal timeline: 17 of the institutions filed u
 
 ## Back to the directory
 
-In the Capy directory ([https://ai.capy-ai.workers.dev/space](https://ai.capy-ai.workers.dev/space)), open the Cooperation Zone region page to browse all 177 institutions by type, profile and public email, and filter further by type; their deal records can be searched by institution name in the site's timeline.
+In the Capy directory ([https://capy.top/space](https://capy.top/space)), open the Cooperation Zone region page to browse all 177 institutions by type, profile and public email, and filter further by type; their deal records can be searched by institution name in the site's timeline.
 
 ---
 
-Original article：[https://ai.capy-ai.workers.dev/blog/hengqin-macau-investor-landscape/en/](https://ai.capy-ai.workers.dev/blog/hengqin-macau-investor-landscape/en/)
+Original article：[https://capy.top/blog/hengqin-macau-investor-landscape/en/](https://capy.top/blog/hengqin-macau-investor-landscape/en/)

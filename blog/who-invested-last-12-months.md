@@ -82,8 +82,8 @@
 
 ## 回到名录
 
-在 Capy 名录（[https://ai.capy-ai.workers.dev/space](https://ai.capy-ai.workers.dev/space) ）的时间线视图中可逐条查看这 526 条记录的来源链接；在关系图与热门榜中，可看到这些出手汇成的项目共投关系；文中机构的公开邮箱可在名录对应条目中查询（未公开的条目会明确标注未公开）。
+在 Capy 名录（[https://capy.top/space](https://capy.top/space) ）的时间线视图中可逐条查看这 526 条记录的来源链接；在关系图与热门榜中，可看到这些出手汇成的项目共投关系；文中机构的公开邮箱可在名录对应条目中查询（未公开的条目会明确标注未公开）。
 
 ---
 
-原文：[https://ai.capy-ai.workers.dev/blog/who-invested-last-12-months](https://ai.capy-ai.workers.dev/blog/who-invested-last-12-months)
+原文：[https://capy.top/blog/who-invested-last-12-months](https://capy.top/blog/who-invested-last-12-months)
