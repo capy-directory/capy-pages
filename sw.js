@@ -1,5 +1,5 @@
-const CACHE_STATIC = "capy-static-v6";
-const CACHE_SHELL = "capy-shell-v6";
+const CACHE_STATIC = "capy-static-v7";
+const CACHE_SHELL = "capy-shell-v7";
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(

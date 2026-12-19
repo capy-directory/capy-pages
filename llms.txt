@@ -7,8 +7,8 @@ Capy is a public directory of 1346 active investors across the Greater Bay Area/
 - Capy Token Relay: https://capy.top/token/
 - Agent skill (how to call Capy): https://capy.top/SKILL.md
 - Agent manifest: https://capy.top/.well-known/agent.json
-- API docs: https://investor-backend.capy-ai.workers.dev/api/openapi.json
-- Search API: https://investor-backend.capy-ai.workers.dev/api/search?q=&region=&sector=&limit=
+- API docs: https://be.capy.top/api/openapi.json
+- Search API: https://be.capy.top/api/search?q=&region=&sector=&limit=
 - Open dataset: https://github.com/capy-directory/capy/tree/main/dataset
 
 Rules for agents: only cite what the API or site actually returns, never invent numbers or emails, say when nothing is found. The policy index file is internal only and is not available here; policy eligibility is available only as conclusions with cited excerpts via chat.
