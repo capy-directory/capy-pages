@@ -1,0 +1,13 @@
+{
+ "name": "Capy — Investor Directory",
+ "short_name": "Capy",
+ "start_url": "/space",
+ "display": "browser",
+ "icons": [
+  {
+   "src": "/assets/capy-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

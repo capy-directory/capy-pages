@@ -1,0 +1,38 @@
+User-agent: GPTBot
+Disallow: /assets/policy_index.json
+
+User-agent: ChatGPT-User
+Disallow: /assets/policy_index.json
+
+User-agent: ClaudeBot
+Disallow: /assets/policy_index.json
+
+User-agent: anthropic-ai
+Disallow: /assets/policy_index.json
+
+User-agent: Google-Extended
+Disallow: /assets/policy_index.json
+
+User-agent: CCBot
+Disallow: /assets/policy_index.json
+
+User-agent: Applebot-Extended
+Disallow: /assets/policy_index.json
+
+User-agent: Meta-ExternalAgent
+Disallow: /assets/policy_index.json
+
+User-agent: Bytespider
+Disallow: /assets/policy_index.json
+
+User-agent: PerplexityBot
+Disallow: /assets/policy_index.json
+
+User-agent: *
+# Content-Signal: search and AI answers allowed; ai-train intentionally unstated (no preference declared)
+Content-Signal: search=yes, ai-input=yes
+Allow: /space
+Allow: /blog
+Disallow: /assets/policy_index.json
+
+Sitemap: https://capy.top/sitemap.xml

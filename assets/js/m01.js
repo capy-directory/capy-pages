@@ -1,0 +1,1 @@
+"#timeline"===location.hash&&document.documentElement.classList.add("tl-first");("#signals"===location.hash||0===location.hash.indexOf("#article-"))&&document.documentElement.classList.add("sig-first");

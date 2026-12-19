@@ -1,0 +1,1 @@
+(function(){if(location.hash!=="#assistant")return;var tries=0;var iv=setInterval(function(){var b=document.getElementById("assistant-fab");tries++;if(b&&b.getAttribute("aria-expanded")==="true"){clearInterval(iv);return;}if(b&&tries%3===1)b.click();if(tries>40)clearInterval(iv);},300);})();

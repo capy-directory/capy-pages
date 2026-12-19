@@ -1,0 +1,39 @@
+# 投资机构名单 · Investor Directory
+
+> 覆盖六个地区的投资机构索引，共 1112 家投资机构、家族办公室及相关平台。逐条保留公开联系邮箱、联系备注与来源链接，页面内嵌 JSON-LD（schema.org）结构化数据。
+
+## 名单构成（按地区）
+
+- 深合区（横琴 · 澳门）：196 家
+- 港台（香港 · 台湾）：114 家
+- 日本：144 家
+- 欧洲：118 家
+- 美国：368 家
+- 中国：172 家
+
+## 数据说明
+
+- 每条记录包含：机构中英文名称、类别（家族办公室 / 资本·金融机构 / 博彩运营商等）、简介、公开邮箱、联系备注、代表投资案例（如有）与来源链接
+- 未找到公开邮箱的记录会明确标注，不以其他渠道邮箱冒充
+- 页面提供五种语言界面：中文、英文、日文、葡萄牙文、韩文
+- 支持按地区与机构类型筛选、全文搜索，并可导出 CSV（当前地区或全站）
+
+## 链接
+
+- [名单主页](https://ai.capy-ai.workers.dev/space)
+- [Sitemap](https://ai.capy-ai.workers.dev/sitemap.xml)
+
+## 博客（数据解读）
+
+- [Capy 博客](https://ai.capy-ai.workers.dev/blog)：把名录与出手时间线里已核验的数据写成可回溯的解读文章，数据截至 2026-10-24。
+- [深合区（横琴·澳门）创投机构全景：177 家里，真正的 VC 只占七分之一](https://ai.capy-ai.workers.dev/blog/hengqin-macau-investor-landscape)
+- [从 1057 条出手记录看最近一年：谁在出手，谁在持续出手](https://ai.capy-ai.workers.dev/blog/who-invested-last-12-months)
+- [AI 硬件早期机构图谱：162 条出手里，谁在投早、谁在共投](https://ai.capy-ai.workers.dev/blog/ai-hardware-early-investors)
+
+## Open dataset
+
+名录与出手记录的开放数据集（924 家机构、1,204 条带来源出手记录），任何人可自由下载引用：
+
+- GitHub 数据集：https://github.com/404bitcoin/capy/tree/main/dataset （firms.csv / deals.csv 及 JSON 版）
+- Zenodo 记录：https://zenodo.org/records/23598112 ，DOI：10.5281/zenodo.23598112
+- 许可：CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；引用时请注明来源并回链本站 https://ai.capy-ai.workers.dev/space
