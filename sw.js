@@ -1,10 +1,10 @@
-const CACHE_STATIC = "capy-static-v7";
-const CACHE_SHELL = "capy-shell-v7";
+const CACHE_STATIC = "capy-static-v8";
+const CACHE_SHELL = "capy-shell-v8";
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((ks) =>
-      Promise.all(ks.filter((k) => k !== CACHE_STATIC && k !== CACHE_SHELL).map((k) => caches.delete(k)))
+      Promise.all(ks.filter((k) => k.startsWith("capy-") && k !== CACHE_STATIC && k !== CACHE_SHELL).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });

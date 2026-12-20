@@ -159,3 +159,23 @@ tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:to
  article.post tbody td{border:0;padding:6px 0}
 }
 @media (max-width:700px){.rel-signals{padding:0}}
+
+.capy-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 32px auto 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.capy-related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.capy-related a::after { content: " →"; margin-left: 6px; color: var(--accent); }
+.capy-related a:hover { text-decoration: underline; text-underline-offset: 4px; }

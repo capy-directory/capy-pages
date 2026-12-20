@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>卡皮词元</title>
+  <link rel="canonical" href="https://capy.top/token/" />
   <meta name="description" content="让 Agent 放开干，你早点下班" />
   <meta itemprop="name" content="卡皮词元" />
   <meta itemprop="description" content="让 Agent 放开干，你早点下班" />
@@ -12,7 +13,7 @@
   <meta property="og:site_name" content="卡皮词元" />
   <meta property="og:title" content="卡皮词元" />
   <meta property="og:description" content="让 Agent 放开干，你早点下班" />
-  <meta property="og:url" content="https://capy.top/token" />
+  <meta property="og:url" content="https://capy.top/token/" />
   <meta property="og:image" content="https://capy.top/token-icon.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="400" />
@@ -47,10 +48,10 @@
     .endpoint code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .copy-btn{flex:0 0 auto;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#e5e7eb;font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer}
     .copy-btn:hover{background:rgba(255,255,255,.12)}
-    .eco{margin-top:14px;padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--muted);font-size:13px;transition:border-color .15s ease,color .15s ease}
-    .eco:hover{border-color:rgba(252,137,28,.4);color:var(--text)}
-    .eco b{color:#e5e7eb;font-weight:600}
-    .eco-go{flex:0 0 auto;color:#ffb067;font-weight:600;font-size:12.5px}
+    .eco{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding:6px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+    .eco a{padding:10px 0;border-radius:10px;text-align:center;color:var(--muted);font-size:13px;text-decoration:none}
+    .eco a:hover,.eco a:focus-visible{background:rgba(252,137,28,.12);color:#ffb067}
+    .eco b{display:block;color:var(--text);font-weight:600;margin-bottom:5px}
   </style>
 </head>
 <body>
@@ -76,27 +77,46 @@
         <button class="copy-btn" type="button" id="ep-copy">复制 Base URL</button>
       </div>
     </main>
-    <a class="eco" href="https://capy.top/">
-      <span><b>Capy · AI 创投资本情报</b> · 收录 1,300+ 活跃 VC 与家办</span>
-      <span class="eco-go">去看看 →</span>
-    </a>
+    <nav class="eco" aria-label="Capy 资本情报">
+      <a href="/"><b>机构名录</b>1,346 家</a>
+      <a href="/#timeline"><b>出手时间线</b>2,768 条</a>
+      <a href="/blog/"><b>深度研究</b>13 篇</a>
+    </nav>
   </div>
   <script>
-    (function(){
-      var btn = document.getElementById("ep-copy");
-      if (btn) {
-        btn.addEventListener("click", function(){
-          var v = "https://api.capy.top/v1";
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(v).then(function(){ btn.textContent = "已复制 ✓"; setTimeout(function(){ btn.textContent = "复制 Base URL"; }, 1800); });
+    (function () {
+      const btn = document.getElementById("ep-copy");
+      let reset;
+      btn.addEventListener("click", async () => {
+        const value = document.getElementById("ep-url").textContent;
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        } catch {
+          const input = document.createElement("textarea");
+          input.value = value;
+          input.readOnly = true;
+          input.style.cssText = "position:fixed;top:0;left:-9999px";
+          document.body.appendChild(input);
+          try {
+            input.select();
+            copied = document.execCommand("copy");
+          } catch {
+            copied = false;
+          } finally {
+            input.remove();
+            btn.focus();
           }
-        });
-      }
-      if (!/[?&]card=1/.test(location.search)) {
-        setTimeout(function(){ location.replace("https://api.capy.top/"); }, 350);
+        }
+        btn.textContent = copied ? "已复制 ✓" : "请手动复制";
+        clearTimeout(reset);
+        reset = setTimeout(() => { btn.textContent = "复制 Base URL"; }, 1800);
+      });
+      if (new URLSearchParams(location.search).get("card") !== "1") {
+        setTimeout(() => { location.replace("https://api.capy.top/"); }, 350);
       }
     })();
   </script>
-
 </body>
 </html>

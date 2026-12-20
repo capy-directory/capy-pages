@@ -1,0 +1,75 @@
+.capy-skip-link {
+  position: fixed;
+  inset: 0.5rem auto auto 0.5rem;
+  z-index: 10000;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  background: #12316b;
+  transform: translateY(-150%);
+}
+
+.capy-skip-link:focus-visible {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 3px solid #165ad5;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.capy-live-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  :is(button, [role="button"], [role="tab"], .filter-chip, .filter-tag,
+      nav a, a[role="link"], a.btn, .capy-skip-link) {
+    min-height: 44px;
+  }
+
+  :where(nav a, a[role="button"], a[role="tab"], a[role="link"], a.btn, .filter-chip, .filter-tag) {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  body {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@supports (content-visibility: auto) {
+  .capy-cv-item {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
+  }
+}
+
+.capy-show-deals {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#tl-rows .tl-firm[role="link"] { cursor: pointer; }
+#tl-rows .tl-firm[role="link"]:hover .tl-firm-name,
+.capy-show-deals:hover { text-decoration: underline; text-underline-offset: 3px; }
