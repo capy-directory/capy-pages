@@ -48,6 +48,12 @@ a{color:inherit}
   .nav-inner {width:min(1120px,calc(100% - 32px))}
 }
 .nav-logo {display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;color:var(--ink)}
+.brand-logo {display:block;height:26px;width:auto;flex:none;object-fit:contain}
+.brand-logo-dark {display:none}
+:root[data-theme=dark] .brand-logo-light {display:none}
+:root[data-theme=dark] .brand-logo-dark {display:block}
+.pfoot-lockup .brand-logo {height:30px}
+
 .brand-mark {display:block;height:30px;width:auto;aspect-ratio:1053/1024;flex:none}
 .brand-mark .mk-body {fill:var(--ink)}
 .brand-mark .mk-fruit {fill:#FC891C}
