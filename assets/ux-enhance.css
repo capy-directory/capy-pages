@@ -240,3 +240,239 @@
     min-width: 0;
   }
 }
+
+/* The shared shell uses two rows on mobile. Keep sticky offsets and hash
+   targets in sync with both 44px rows and the header's border and spacing. */
+@media (max-width: 768px) {
+  :root { --nav-h: 104px; }
+  html, body {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+  body { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  img { max-width: 100%; }
+
+  .site-nav, .nav-inner, .nav-tools, .nav-pages {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .nav-inner { gap: 4px 8px; }
+  .nav-logo { min-height: 44px; max-width: 26%; }
+  .nav-tools { gap: 3px; max-width: calc(74% - 8px); }
+  .nav-tools > button, .lang-toggle {
+    min-width: 44px;
+    height: 44px;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+  #login-btn {
+    flex: 0 1 auto;
+    margin-right: 0;
+    padding-inline: 11px;
+    text-align: center;
+  }
+  .nav-pages { padding: 0 0 5px; }
+  .nav-pages a.nav-page {
+    flex: 1 0 auto;
+    min-height: 44px;
+    text-align: center;
+  }
+
+  #assistant-fab {
+    top: auto !important;
+    left: auto !important;
+    right: 14px !important;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    transform: none !important;
+  }
+  #assistant-fab, #assistant-fab .fab-brick.brick-60 {
+    width: 46px;
+    height: 46px;
+  }
+  #assistant-fab .fab-brick { box-shadow: 0 4px 14px rgb(0 0 0 / 22%); }
+
+  section.hero {
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    padding-block: 36px 12px;
+  }
+  section.hero h1 { line-height: 1.12; }
+  section.hero .hero-copy { margin-top: 16px; }
+  section.hero .hero-search { margin-top: 18px; padding: 5px 5px 5px 16px; }
+  section.hero .hero-ask-btn { padding: 8px 16px; }
+  section.hero .hero-skill { margin-top: 8px; gap: 6px; padding: 0; }
+  section.hero .hero-skill code { font-size: clamp(11px, 3.1vw, 13px); }
+  section.hero .hero-dirlink {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0;
+  }
+
+  .hero + .sec-head { margin-block: 20px 16px; }
+  .hero + .sec-head .sec-title { margin-top: 10px; }
+  .hero + .sec-head .sec-lead { margin-top: 10px; line-height: 1.65; }
+  .pfoot-sub-row { height: 54px; }
+  .pcard-tile { flex-basis: 44px; width: 44px; height: 44px; }
+  .pcard-name-link, #view-signals .dsc-vcard .read {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .bubble-stage > .bubble-tools {
+    position: static;
+    width: fit-content;
+    margin: 0 auto 10px;
+  }
+  .bubble-graphbar { padding: 0 4px 10px; }
+  .bubble-graphbar .bubble-search { flex: 1 1 100%; min-width: 0; }
+  #bubble-search-input, #view-timeline .tl-filters input,
+  #view-signals .dsc-searchbox input { min-width: 0; font-size: 16px; }
+
+  .region-tabs, #view-signals .dsc-ticker, #view-signals .dsc-ticker.live {
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  /* Include the region picker above the directory anchor. */
+  #directory { scroll-margin-top: calc(var(--nav-h) + 120px); }
+  /* The desktop hover wash extends 48px outside each card. */
+  .record::before { inset-inline: 0; }
+  .record > *, .record-title, .record-deals .rec-deal > *,
+  #view-timeline .tl-deal-row td {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .record-deals .rec-deal { flex-wrap: wrap; gap: 2px 10px; }
+  .record-deals .rec-deal strong { white-space: normal; }
+  .record .source-link, .record .email {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
+  .record .email-row { padding-block: 2px; }
+
+  /* Align the full range of months and counts across all regions. */
+  #view-timeline .tl-lanes { gap: 0; }
+  #view-timeline .tl-lane { min-width: 0; gap: 6px; padding: 0; }
+  #view-timeline .tl-lane-head { width: 16%; min-width: 44px; }
+  #view-timeline .tl-lane-count { min-width: 38px; }
+  #view-timeline .tl-lane-name { display: block; width: auto; }
+  #view-timeline .tl-lane-bars { height: 44px; gap: 1px; }
+  #view-timeline :is(.tl-col, .tl-bar, .tl-lane-bars i) { min-width: 0; }
+  #view-timeline .tl-bar::after { width: 100%; }
+
+  /* Extend the card layout through 768px, beyond the base 760px cutoff. */
+  #view-timeline :is(thead, colgroup) { display: none; }
+  #view-timeline :is(table, tbody, tr, td) { display: block; width: 100%; }
+  #view-timeline tbody tr.tl-deal-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 12px;
+    height: auto;
+    margin-top: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+  #view-timeline tbody tr.tl-deal-row td {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  #view-timeline .tl-deal-row td[data-k="firm"] { grid-column: 1 / -1; }
+  #view-timeline .tl-deal-row td[data-k="date"],
+  #view-timeline .tl-deal-row td[data-k="round"],
+  #view-timeline .tl-deal-row td[data-k="src"] { text-align: right; }
+  #view-timeline .tl-firm-chips { row-gap: 0; }
+  #view-timeline :is(.tl-tag, .tl-amt, .tl-amt-note) { max-width: 100%; }
+  #view-timeline .tl-round-txt { max-width: 32vw; }
+
+  #view-timeline .tl-hero { padding-top: 0; }
+  #view-timeline .tl-lead { line-height: 1.65; margin-top: 10px; }
+  #view-timeline .tl-band { margin-top: 18px; padding-top: 14px; }
+  #view-timeline .tl-filters { scroll-margin-top: calc(var(--nav-h) + 8px); }
+  #view-timeline .tl-stats { margin-top: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #view-timeline .tl-stat-label { letter-spacing: .1em; }
+
+  /* The desktop marquee duplicates its group. Keep one swipeable set. */
+  #view-signals .dsc-root { padding-top: 20px; }
+  #view-signals .dsc-wrap > section:first-of-type .dsc-sec-label { margin-top: 0; }
+  #view-signals .dsc-ticker {
+    padding-inline: 0;
+    scroll-snap-type: x proximity;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  #view-signals .dsc-ttrack { animation: none; }
+  #view-signals .dsc-tgroup { padding-right: 0; }
+  #view-signals .dsc-tgroup[aria-hidden="true"] { display: none; }
+  #view-signals .dsc-tcard { scroll-snap-align: start; }
+  #view-signals .dsc-searchbox { padding-block: 0; }
+  #view-signals .dsc-trow {
+    grid-template-columns: 22px minmax(0, 1fr) 32px min(23vw, 96px);
+    gap: 8px;
+    padding: 10px 0;
+  }
+  #view-signals .dsc-spark { max-width: 100%; }
+  #view-signals .dsc-pname { gap: 6px; }
+
+  section.hero :is(input, button, .hero-dirlink), .bubble-tool,
+  #bubble-search-input, .cd-btn.cd-facet, .record :is(.source-link, .email, summary),
+  #view-timeline :is(.tl-firm, .tl-src), #view-signals :is(.dsc-star, .dsc-searchbox input),
+  .pcard-name-link, .hot-source, #view-signals .dsc-vcard .read,
+  #view-timeline :is(.tl-lane-head, .tl-bar, .tl-firm-chip), .pfoot-lockup, .pfoot-soc {
+    min-height: 44px;
+  }
+  section.hero .hero-copy-btn, .bubble-tool, #view-timeline .tl-src,
+  #view-signals .dsc-star, .pfoot-soc { min-width: 44px; }
+}
+
+@media (max-width: 640px) {
+  #bubble-sectors, #view-timeline #tl-chips,
+  #view-signals #dsc-catrow, #view-signals #dsc-regchips {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 100%;
+    gap: 8px;
+    padding: 0 0 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  :is(#bubble-sectors, #tl-chips, #dsc-catrow, #dsc-regchips)::-webkit-scrollbar {
+    display: none;
+  }
+  #bubble-sectors > .bubble-sectab, #tl-chips > .tl-chip,
+  #dsc-catrow > .dsc-chip, #dsc-regchips > .dsc-chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+  #view-timeline .tl-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  #view-timeline .tl-count { grid-area: 1 / 2; text-align: right; }
+  #view-timeline .tl-export-btn { margin: 0; }
+  #view-timeline .tl-month-chip { grid-column: 1 / -1; justify-self: start; }
+
+  #view-signals .dsc-filters { margin-top: 12px; padding-block: 10px; }
+  #view-signals .dsc-frow + .dsc-frow {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    margin-top: 4px;
+  }
+  #view-signals #dsc-regchips { grid-column: 2 / -1; }
+  #dsc-regchips .dsc-fnote { white-space: nowrap; }
+  #view-signals .dsc-searchbox { grid-column: 1 / 3; }
+}
