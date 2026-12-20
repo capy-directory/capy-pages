@@ -185,7 +185,7 @@
 
 <link rel="stylesheet" href="/assets/shell.css?v=final233" />
 
-<style>#directory,#hot-cards,#view-timeline,#view-signals,.workspace{scroll-margin-top:calc(var(--nav-h) + 8px)}</style>  <link rel="stylesheet" href="/assets/ux-enhance.css?v=final231" />
+<style>#directory,#hot-cards,#view-timeline,#view-signals,.workspace{scroll-margin-top:calc(var(--nav-h) + 8px)}</style>  <link rel="stylesheet" href="/assets/ux-enhance.css?v=final232" />
 </head>
 <body><div style="position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none" aria-hidden="true"><img src="https://capy.top/share-icon.png" width="400" height="400" alt="Capy" /></div>  
   <!-- SHELL:HEADER:START — generated from shell/partials/header.html by shell/generate.py; do not edit here -->
@@ -244,13 +244,13 @@
 
 
     <div class="sec-head">
-      <p class="sec-label" data-i18n="sec2Label">Capital Pulse · 资本脉搏</p>
+      <p class="sec-label" data-i18n="sec2Label">资本脉搏</p>
       <h2 class="sec-title" data-i18n-html="sec2Title">谁在出手 <span>投向哪里</span></h2>
-      <p class="sec-lead" data-i18n="sec2Lead">全部数据出自同一份公开出手时间线：关系图、热门榜与赛道覆盖由总库实时聚合——谁投了谁、投了多少，各处口径一致。卡片金额为整轮融资额。</p>
+      <p class="sec-lead" data-i18n="sec2Lead">基于全站公开融资时间线汇总：在关系图看共投网络，在热门榜看重点项目，在机构榜看活跃表现；金额均为整轮融资额。</p>
     </div>
 
-    <section class="pulse" aria-label="资本脉搏：项目关系图、热门项目与赛道覆盖" data-i18n-aria="pulseAria">
-      <h3 class="pulse-sub" data-i18n="pulseMapLabel">项目关系图 · 热门项目被谁投了</h3>
+    <section class="pulse" aria-label="资本脉搏：项目关系图、热门项目与机构榜" data-i18n-aria="pulseAria">
+      <h3 class="pulse-sub" data-i18n="pulseMapLabel">项目共投关系图</h3>
       <div class="bubble-controls">
         <div class="bubble-viewtabs" role="tablist" data-i18n-aria="bubbleViewAria">
           <button type="button" class="bubble-viewtab is-on" data-bview="graph" role="tab" aria-selected="true" data-i18n="bubbleTabGraph">关系图</button>
@@ -291,8 +291,8 @@
       <div class="pulse-timeline-cta">
         <a class="timeline-cta-btn" href="#timeline" data-view-link="timeline" data-i18n="timelineCta">完整时间线 →</a>
       </div>
-      <h3 class="pulse-sub" data-i18n="hotTableLabel">热门项目 · 最新一轮融资</h3>
-      <p class="hot-footnote" data-i18n="hotScoreNote">热度分 = 名单内机构数 40% + 最大单轮金额（对数）30% + 时效 30%</p>
+      <h3 class="pulse-sub" data-i18n="hotTableLabel">热门融资项目</h3>
+      <p class="hot-footnote" data-i18n="hotScoreNote">按名单内共投机构数、单轮融资规模与最近融资时间综合排序</p>
       <div id="hot-cards" class="hot-grid" aria-label="热门项目卡片" data-i18n-aria="hotCardsAria"><!--PRERENDER:hot--><article class="pcard pcard-ranked rk1" style="--sc:#4f8ff7;--sc1:#60a5fa;--sc2:#2563eb">
           <span class="pcard-rank r1">#1</span>
           <div class="pcard-id">
@@ -388,9 +388,9 @@
     </section>
 
     <div class="sec-head sec-head-dir">
-      <p class="sec-label" data-i18n="sec4Label">Directory · 机构目录</p>
-      <h2 class="sec-title" data-i18n-html="sec4Title">逐条索引 <span>来源可查</span></h2>
-      <p class="sec-lead" data-i18n="sec4Lead">每条记录保留公开邮箱、联系备注与来源链接；未找到公开邮箱的记录会明确标注。</p>
+      <p class="sec-label" data-i18n="sec4Label">机构名录</p>
+      <h2 class="sec-title" data-i18n-html="sec4Title">全球机构 <span>直达联系</span></h2>
+      <p class="sec-lead" data-i18n="sec4Lead">按地区与类型筛选投资机构，逐条核验官方来源与出手记录，并明确标注是否含公开邮箱。</p>
     </div>
 
     <section class="metrics" aria-label="当前地区名单概览" data-i18n-aria="metricsAria">
@@ -412,7 +412,7 @@
       <div class="site-total" aria-label="全站机构总数" data-i18n-aria="siteTotalAria"><span>全站共</span><strong id="site-total">1346</strong><span>家</span></div>
     </div>
 
-    <section class="workspace" id="directory" aria-label="投资机构目录" data-i18n-aria="workspaceAria">
+    <section class="workspace" id="directory" aria-label="投资机构名录" data-i18n-aria="workspaceAria">
       <div class="dir-tools">
       <div class="tools">
         <label class="search-wrap">
@@ -459,7 +459,7 @@
       <p id="era-note" class="era-note" hidden></p>
       </div>
       <div class="results-head">
-        <h2 id="region-heading">深合区研究名单</h2>
+        <h2 id="region-heading">深合区投资机构</h2>
         <p id="result-count">显示 249 / 249</p>
       </div>
       <div id="list" class="list" aria-live="polite" data-phash="e5aeb5dc5a75d9bd"></div>
@@ -472,10 +472,10 @@
   </main>
   </div>
   <noscript>
-    <section aria-label="名单概览（静态版）" style="max-width:1080px;margin:0 auto;padding:24px 16px 64px;line-height:1.8">
-      <h2>投资机构名单 · Investor Directory</h2>
-      <p>本页是覆盖六个地区的投资机构索引，共 1346 家投资机构、家族办公室及相关平台，逐条保留公开邮箱、联系备注与来源链接：深合区（横琴 · 澳门）249 家、港台（香港 · 台湾）125 家、日本 154 家、欧洲 150 家、美国 439 家、中国 229 家。启用 JavaScript 后可按地区与机构类型筛选、搜索全部记录，并导出 CSV。</p>
-      <p>An index of 1346 investors, family offices and platforms across the Hengqin–Macao Cooperation Zone (249), Hong Kong &amp; Taiwan (125), Japan (154), Europe (150), the United States (439) and China (229), with 688 public contact emails and cited sources. Enable JavaScript to filter, search and export the full directory as CSV.</p>
+    <section aria-label="机构名录概览（静态版）" style="max-width:1080px;margin:0 auto;padding:24px 16px 64px;line-height:1.8">
+      <h2>机构名录 · Investor Directory</h2>
+      <p>本名录覆盖六个地区，共 1346 家投资机构、家族办公室及相关平台，其中 688 家列有公开邮箱。各地区收录数量如下：深合区（横琴 · 澳门）249 家、港台（香港 · 台湾）125 家、日本 154 家、欧洲 150 家、美国 439 家、中国 229 家。启用 JavaScript 后可按地区与机构类型筛选、搜索全部记录，并导出 CSV。</p>
+      <p>An index of 1346 investors, family offices and platforms across the Hengqin–Macao Cooperation Zone (249), Hong Kong &amp; Taiwan (125), Japan (154), Europe (150), the United States (439) and China (229), with cited sources and public email addresses for 688 entries. Enable JavaScript to filter, search and export the full directory as CSV.</p>
     </section>
   </noscript>
   <section id="view-timeline" data-i18n-aria="navTimeline" hidden>
@@ -483,9 +483,9 @@
 
 
   <header class="tl-hero">
-    <p class="tl-kicker" data-tl-i18n="kicker">Capital Pulse · 资本脉搏</p>
-    <h1 class="tl-title" data-tl-i18n="title">时间线</h1>
-    <p class="tl-lead" data-tl-i18n="lead">名单内机构的最新出手记录——投了谁、在哪个赛道、第几轮、整轮融了多少钱，按日期从新到旧排列。每条均附公开来源。</p>
+    <p class="tl-kicker" data-tl-i18n="kicker">融资与并购追踪</p>
+    <h1 class="tl-title" data-tl-i18n="title">出手时间线</h1>
+    <p class="tl-lead" data-tl-i18n="lead">按时间倒序追踪名录机构的公开投资记录，涵盖项目赛道、轮次、整轮融资额与原文来源。</p>
     <div class="tl-mode2 tl-mode-seg" role="group"><button type="button" id="tl-mode-inv" class="is-on" aria-pressed="true"><span data-tl-i18n="modeInv">投资</span><span class="tl-mode-n" id="tl-mode-inv-n">2630</span></button><button type="button" id="tl-mode-acq" aria-pressed="false"><span data-tl-i18n="modeAcq">收购</span><span class="tl-mode-n" id="tl-mode-acq-n">170</span></button></div>
     <div class="tl-stats">
       <div class="tl-stat"><span class="tl-stat-label" data-tl-i18n="stDeals">出手记录</span><b id="tl-st-total">–</b></div>
@@ -532,7 +532,7 @@
     <span class="tl-shown" id="tl-shown"></span>
   </div>
 
-  <p class="tl-src-note"><span data-tl-i18n="foot">数据来源：公开报道与机构公告（每条记录附原文链接）。金额为该轮融资总额，并非单家机构出资额；未公开的金额标为「未披露」。收录范围为机构名单数据库中有公开出手记录的机构。</span> <span data-tl-i18n="fxNote">人民币金额按汇率约算（1 美元 ≈ 7.15 元，1 欧元 ≈ 8.35 元，1 英镑 ≈ 9.55 元，1 日元 ≈ 0.047 元，1 港元 ≈ 0.92 元，1 加元 ≈ 5.15 元，1 澳元 ≈ 4.65 元，1 巴西雷亚尔 ≈ 1.32 元，1 印度卢比 ≈ 0.082 元）。</span></p>
+  <p class="tl-src-note"><span data-tl-i18n="foot">数据来自公开报道与机构公告，每条记录均附原文链接。仅收录机构名录中有公开投资记录的机构。金额为整轮融资额，不代表单家机构出资额，未公开的金额标为「未披露」。</span> <span data-tl-i18n="fxNote">人民币金额按汇率约算（1 美元 ≈ 7.15 元，1 欧元 ≈ 8.35 元，1 英镑 ≈ 9.55 元，1 日元 ≈ 0.047 元，1 港元 ≈ 0.92 元，1 加元 ≈ 5.15 元，1 澳元 ≈ 4.65 元，1 巴西雷亚尔 ≈ 1.32 元，1 印度卢比 ≈ 0.082 元）。</span></p>
     </div>
   </section>
   
@@ -613,7 +613,7 @@
 <ol><li><strong>先分清对面是谁</strong>：在深合区，默认对方是金融机构平台或家办而不是 VC——沟通材料应突出合规、现金流与产业协同，弱化「赛道想象空间」式叙事。</li><li><strong>用好 97.2% 的可达性</strong>：这个板块的机构大多留了公开邮箱，冷启动投递的实际送达率远高于其他板块；先在名录里按类型筛一遍再投。</li><li><strong>盯住横琴本地层</strong>：横琴注册的私募管理人与政府引导基金共 10 余家，是本地项目最对口的第一站，其子基金与联动通道在名录条目中有标注。</li></ol>
 <section class="srcnote">
 <h2>数据来源与口径注</h2>
-<ul><li>数据来自 Capy 本站三本账：精选名录（924 家）与出手时间线（1057 条），快照截至 2026-10-22。（数据截至 2026-10-22，现行总数见名录。）</li><li>「深合区」口径与站内地区页一致：总部或主要布局在横琴粤澳深度合作区、澳门、珠海的机构，含全国性机构在当地的布局主体，共 177 家。</li><li>类型按名录的机构类型字段统计；邮箱覆盖指名录中留有经公开来源核验的邮箱；备用邮箱指第二邮箱。</li><li>赛道分布为对机构简介的关键词推导（与站内同一套规则），177 家中 47 家可判读，为多标签计数，结果只代表可判读样本。</li><li>出手记录为本站时间线中可溯源的公开记录，不等于机构全部交易；深合区机构的未披露交易不在统计内。</li><li>已知缺口：177 家中仅 2 家有结构化的已投项目字段，本文未用该字段做统计。</li></ul>
+<ul><li>数据来自 Capy 机构名录（924 家）与出手时间线（1057 条），快照截至 2026-10-22。（数据截至 2026-10-22，现行总数见名录。）</li><li>「深合区」口径与站内地区页一致：总部或主要布局在横琴粤澳深度合作区、澳门、珠海的机构，含全国性机构在当地的布局主体，共 177 家。</li><li>类型按名录的机构类型字段统计；邮箱覆盖指名录中留有经公开来源核验的邮箱；备用邮箱指第二邮箱。</li><li>赛道分布为对机构简介的关键词推导（与站内同一套规则），177 家中 47 家可判读，为多标签计数，结果只代表可判读样本。</li><li>出手记录为本站时间线中可溯源的公开记录，不等于机构全部交易；深合区机构的未披露交易不在统计内。</li><li>已知缺口：177 家中仅 2 家有结构化的已投项目字段，本文未用该字段做统计。</li></ul>
 </section>
 <section class="backlink">
 <h2>回到名录</h2>
@@ -978,7 +978,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   
 
-    <script type="application/json" id="i18n-extra-json"></script><script type="application/json" id="dir-records-json"></script><script type="application/json" id="tl-deals-json"></script><script defer src="/_split/data-dir.final222-r5.js?v=final231"></script><script defer src="/_split/data-tl.final222-r5.js?v=final231"></script><script defer src="/_split/sig-i18n.final222-r5.js"></script><script defer src="/_split/app-main.final222-r5.js?v=final231"></script><script defer src="/_split/app-policy.final222-r5.js"></script><script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+    <script type="application/json" id="i18n-extra-json"></script><script type="application/json" id="dir-records-json"></script><script type="application/json" id="tl-deals-json"></script><script defer src="/_split/data-dir.final222-r5.js?v=final232"></script><script defer src="/_split/data-tl.final222-r5.js?v=final232"></script><script defer src="/_split/sig-i18n.final222-r5.js"></script><script defer src="/_split/app-main.final222-r5.js?v=final232"></script><script defer src="/_split/app-policy.final222-r5.js"></script><script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 
   <script defer src="/assets/ux-enhance.js?v=final223"></script>
   <script defer src="/assets/capy-link.js?v=final224"></script>
