@@ -52,27 +52,6 @@
     }).observe(count, { childList: true, characterData: true, subtree: true });
   }
 
-  // Localize untranslated "other · N" bubble legend items smoothly across all 5 site languages
-  const OTHER_LABELS = { zh: "其他", en: "Other", ja: "その他", ko: "기타", pt: "Outros" };
-  function fixBubbleOtherLegend() {
-    const legend = get("bubble-legend");
-    if (!legend) return;
-    const lang = (document.documentElement.lang || "zh").slice(0, 2).toLowerCase();
-    const label = OTHER_LABELS[lang] || "其他";
-    legend.querySelectorAll(".bl-item").forEach(item => {
-      item.childNodes.forEach(node => {
-        if (node.nodeType === 3 && /^other\s*·/i.test(node.nodeValue.trim())) {
-          node.nodeValue = node.nodeValue.replace(/other(?=\s*·)/i, label);
-        }
-      });
-    });
-  }
-  const legendEl = get("bubble-legend");
-  if (legendEl && typeof MutationObserver === "function") {
-    new MutationObserver(fixBubbleOtherLegend).observe(legendEl, { childList: true, subtree: true });
-    fixBubbleOtherLegend();
-  }
-
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.key !== "/" || event.isComposing ||
         event.keyCode === 229 || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;

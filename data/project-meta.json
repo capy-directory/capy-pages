@@ -1,6 +1,6 @@
 {
   "Cognition (Devin)": {
-    "intro": "自主编程智能体 Devin 开发者，面向软件研发与安全",
+    "intro": "开发编程智能体 Devin，帮助软件团队编写、审查和保护代码。",
     "valuation": "$78B",
     "site": "https://cognition.com",
     "sector": "ai",
@@ -12,7 +12,7 @@
     "source": "https://cognition.com/blog/cognition-at-78b"
   },
   "Baseten": {
-    "intro": "企业级开源模型部署与大规模 AI 推理云平台",
+    "intro": "为企业提供模型训练、部署和大规模推理基础设施。",
     "valuation": "$30B",
     "site": "https://www.baseten.co",
     "sector": "ai",
@@ -24,7 +24,7 @@
     "source": "https://www.generalatlantic.com/media-article/baseten-raises-3-billion-to-help-companies-build-durable-intelligence/"
   },
   "ClickHouse": {
-    "intro": "面向 Agentic AI 时代的实时分析数据库与数据平台",
+    "intro": "开发开源列式数据库，为实时分析和 AI 应用提供数据平台。",
     "valuation": "$25B",
     "site": "https://clickhouse.com",
     "sector": "ai",
@@ -36,7 +36,7 @@
     "source": "https://clickhouse.com/blog/clickhouse-raises-500-million-series-e"
   },
   "Tacit Labs": {
-    "intro": "生命科学与药物研发 AI 评测及交互环境实验室",
+    "intro": "用 AI 自动化生物技术研究，帮助科研团队开展药物发现实验。",
     "valuation": null,
     "site": "https://tacitlabs.co",
     "sector": "biotech",
@@ -48,7 +48,7 @@
     "source": "https://tacitlabs.co/blog/announcing-tacit-labs-series-a"
   },
   "Hiverge": {
-    "intro": "面向科学与工业复杂计算的 AI 算法自动发现引擎",
+    "intro": "用 AI 搜索和优化算法，解决科学与工业中的复杂计算问题。",
     "valuation": null,
     "site": "https://hiverge.ai",
     "sector": "ai",
@@ -60,7 +60,7 @@
     "source": "https://hiverge.ai/blog/hiverge-raises-40-million-to-transform-the-algorithms-the-world-runs-on"
   },
   "Discovery Loop": {
-    "intro": "自动设计实验与分析结果的 AI 科学研究系统",
+    "intro": "构建自动设计实验、修改代码并分析结果的 AI 系统，加速科学和工程研究。",
     "valuation": null,
     "site": "https://www.discoveryloop.com",
     "sector": "ai",

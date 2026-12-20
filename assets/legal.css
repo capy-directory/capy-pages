@@ -1,48 +1,20 @@
 main, footer { width: min(720px, calc(100% - 40px)); margin: auto; }
-main { padding: clamp(44px, 7vw, 84px) 0 56px; }
+main { padding: clamp(36px, 7vw, 76px) 0 48px; }
 .nav-logo { font-size: 20px; font-weight: 700; }
 .nav-tools button {
   cursor: pointer;
-  padding: 0 12px;
-  min-height: 36px;
+  padding: 0 10px;
+  min-height: 40px;
   color: var(--ink);
   border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 9px;
+  border-radius: var(--r-sm);
   font-size: 13px;
-  font-weight: 500;
-  transition: background-color .18s var(--ease-out), border-color .18s var(--ease-out);
 }
-.nav-tools button:hover { background: var(--surface-2); border-color: var(--line-strong); }
-h1 {
-  font-family: "Space Grotesk", Inter, "Noto Sans SC", sans-serif;
-  font-size: clamp(30px, 4.8vw, 42px);
-  line-height: 1.2;
-  letter-spacing: -.025em;
-  text-wrap: balance;
-  margin: 0 0 14px;
-}
-time {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-}
-footer { color: var(--muted); font-size: 14px; }
-h2 {
-  font-family: "Space Grotesk", Inter, "Noto Sans SC", sans-serif;
-  margin: 36px 0 12px;
-  font-size: 19px;
-  line-height: 1.4;
-  letter-spacing: -.01em;
-}
-p { margin: 0 0 14px; line-height: 1.9; overflow-wrap: anywhere; text-wrap: pretty; color: color-mix(in srgb, var(--ink) 88%, var(--bg)); }
-p a, footer a[aria-current] { color: var(--accent); text-underline-offset: 3px; }
-footer { display: flex; gap: 24px; border-top: 1px solid var(--line); padding: 24px 0 56px; }
-footer a { text-decoration: none; transition: color .18s ease; }
-footer a:hover { color: var(--ink); }
+.nav-tools button:hover { background: var(--surface-2); }
+h1 { font-size: clamp(32px, 5vw, 44px); letter-spacing: -.03em; margin: 0 0 8px; }
+time, footer { color: var(--muted); font-size: 14px; }
+h2 { margin: 34px 0 10px; font-size: 20px; }
+p { margin: 0; line-height: 1.9; overflow-wrap: anywhere; }
+p a, footer a[aria-current] { color: var(--accent); }
+footer { display: flex; gap: 24px; border-top: 1px solid var(--line); padding: 24px 0 48px; }
