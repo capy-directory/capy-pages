@@ -52,32 +52,9 @@
     }).observe(count, { childList: true, characterData: true, subtree: true });
   }
 
-  // Silicon Valley Hero: live telemetry eyebrow + single quiet utility row + monochrome institutional proof bar
+  // Hero layout polish: single quiet inline utility row + concise idle placeholder rotation
   const heroInner = document.querySelector("section.hero > div:not(.hero-river)");
-  const pageTitle = get("page-title");
-  if (heroInner && pageTitle && !heroInner.querySelector(".hero-eyebrow")) {
-    const eyebrow = document.createElement("div");
-    eyebrow.className = "hero-eyebrow";
-    const dot = document.createElement("span");
-    dot.className = "hero-eyebrow-dot";
-    dot.setAttribute("aria-hidden", "true");
-    const txt = document.createElement("span");
-    const updateEyebrow = () => {
-      const deals = window.__tl && Array.isArray(window.__tl.deals) ? window.__tl.deals.length : 2800;
-      const lang = (document.documentElement.lang || "zh").toLowerCase();
-      txt.textContent = lang.startsWith("en")
-        ? `1,346 ACTIVE FIRMS · ${deals.toLocaleString()} PUBLIC DEALS · 688 DIRECT EMAILS`
-        : `1,346 家活跃机构 · ${deals.toLocaleString()} 条公开出手 · 688 个公开邮箱`;
-    };
-    updateEyebrow();
-    eyebrow.append(dot, txt);
-    heroInner.insertBefore(eyebrow, pageTitle);
-    if (typeof MutationObserver === "function") {
-      new MutationObserver(updateEyebrow).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    }
-    setTimeout(updateEyebrow, 600);
-
-    // De-stack .hero-skill and .hero-dirlink into one clean quiet inline utility row (preserving all event listeners & data-i18n nodes)
+  if (heroInner && !heroInner.querySelector(".hero-util-row")) {
     const skillEl = heroInner.querySelector(".hero-skill");
     const dirLink = heroInner.querySelector(".hero-dirlink");
     if (skillEl && dirLink) {
@@ -91,48 +68,55 @@
       utilRow.append(skillEl, sep, dirLink);
     }
 
-    const proof = document.createElement("div");
-    proof.className = "hero-proof";
-    proof.setAttribute("aria-hidden", "true");
-    proof.innerHTML =
-      '<span class="hero-proof-label">INDEXED</span>' +
-      '<span>SEQUOIA</span><span>A16Z</span><span>BENCHMARK</span><span>FOUNDERS FUND</span>' +
-      '<span>LIGHTSPEED</span><span>NVIDIA</span><span>COATUE</span><span>INDEX</span><span>HILLHOUSE</span>';
-    heroInner.append(proof);
-
-    // Subtle Lovable/Replit idle placeholder rotation on #hero-ask-input (pauses on focus/input, honors reduced-motion & language)
     const askInput = get("hero-ask-input");
     const askWrap = askInput && askInput.closest(".hero-search");
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (askInput && askWrap && !reduced) {
+    if (askInput && askWrap) {
       const PH = {
         zh: [
-          "问 Capy：帮我找最近投过 AI 算力与基础设施的机构…",
-          "问 Capy：哪些深合区 / 澳门机构有公开联系邮箱？",
-          "问 Capy：红杉美国和 a16z 最近共同出手了哪些项目？",
-          "问 Capy：找投过具身智能和机器人的活跃美元基金…"
+          "帮我找投 AI 算力与硬件的机构…",
+          "哪些深合区机构有公开邮箱？",
+          "红杉和 a16z 最近合投了谁？",
+          "找投机器人的活跃美元基金…"
         ],
         en: [
-          "Ask Capy: Which funds backed AI infrastructure rounds recently?",
-          "Ask Capy: Find Hengqin & Macau investors with direct public emails…",
-          "Ask Capy: Which startups did Sequoia & a16z co-invest in?",
-          "Ask Capy: Active robotics & embodied AI investors in 2026…"
+          "Active AI infrastructure investors...",
+          "Funds with direct public emails...",
+          "Sequoia & a16z recent co-deals...",
+          "Active robotics & AI seed funds..."
         ]
       };
-      let phIdx = 0;
-      setInterval(() => {
-        if (document.hidden || document.activeElement === askInput || askInput.value.trim()) return;
+      const stripPrefix = () => {
+        if (askInput.value.trim()) return;
         const lang = (document.documentElement.lang || "zh").toLowerCase().startsWith("en") ? "en" : "zh";
-        const list = PH[lang];
-        phIdx = (phIdx + 1) % list.length;
-        askWrap.classList.add("ph-swap");
-        setTimeout(() => {
-          if (document.activeElement !== askInput && !askInput.value.trim()) {
-            askInput.placeholder = list[phIdx];
-          }
-          askWrap.classList.remove("ph-swap");
-        }, 320);
-      }, 4200);
+        const cur = askInput.placeholder || "";
+        if (/^(问\s*Capy|Ask\s*Capy)\s*[:：,，]/i.test(cur)) {
+          askInput.placeholder = PH[lang][0];
+        }
+      };
+      stripPrefix();
+      if (typeof MutationObserver === "function") {
+        new MutationObserver(stripPrefix)
+          .observe(askInput, { attributes: true, attributeFilter: ["placeholder"] });
+        new MutationObserver(() => setTimeout(stripPrefix, 20))
+          .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      }
+      if (!reduced) {
+        let phIdx = 0;
+        setInterval(() => {
+          if (document.hidden || document.activeElement === askInput || askInput.value.trim()) return;
+          const lang = (document.documentElement.lang || "zh").toLowerCase().startsWith("en") ? "en" : "zh";
+          const list = PH[lang];
+          phIdx = (phIdx + 1) % list.length;
+          askWrap.classList.add("ph-swap");
+          setTimeout(() => {
+            if (document.activeElement !== askInput && !askInput.value.trim()) {
+              askInput.placeholder = list[phIdx];
+            }
+            askWrap.classList.remove("ph-swap");
+          }, 300);
+        }, 4200);
+      }
     }
   }
 
