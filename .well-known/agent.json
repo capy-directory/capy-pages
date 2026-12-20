@@ -1,6 +1,6 @@
 {
   "name": "Capy",
-  "description": "Capy investor directory: search 1346 active investors across Greater Bay Area/Hengqin, Hong Kong & Taiwan, Japan, Europe, US and China, with 688 public contact emails and 2768 deal records. Policy eligibility conclusions are available via chat only as conclusions with cited excerpts, never as the full policy index file.",
+  "description": "Capy investor directory: search 1346 active investors across Greater Bay Area/Hengqin, Hong Kong & Taiwan, Japan, Europe, US and China, with 688 public contact emails and 2800 deal records. Policy eligibility conclusions are available via chat only as conclusions with cited excerpts, never as the full policy index file.",
   "url": "https://capy.top/space/",
   "version": "1.0.0",
   "capabilities": {
@@ -18,5 +18,6 @@
     "name": "Capy Token (卡皮词元)",
     "url": "https://capy.top/token/?card=1",
     "description": "Separate model API service"
-  }
+  },
+  "updated": "2026-12-20"
 }

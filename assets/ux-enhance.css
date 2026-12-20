@@ -12,10 +12,22 @@
   transform: none;
 }
 
-:focus-visible {
-  outline: 3px solid #165ad5;
+:is(a, button, [role="button"], [role="tab"], [role="link"], summary, select, input[type="checkbox"], input[type="radio"], .capy-skip-link):focus-visible {
+  outline: 2px solid var(--accent, #ff7a1a);
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px #fff;
+}
+
+/* Strip browser/global inner border on borderless search inputs inside styled pill containers */
+:is(.hero-search input, #hero-ask-input, .dsc-searchbox input, .assistant-form input):focus,
+:is(.hero-search input, #hero-ask-input, .dsc-searchbox input, .assistant-form input):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Ensure .dsc-searchbox has explicit container-level focus feedback */
+#view-signals .dsc-searchbox:focus-within {
+  border-color: var(--accent, #ff7a1a);
+  box-shadow: 0 0 0 3px var(--accent-soft, rgba(255, 122, 26, 0.16));
 }
 
 .capy-live-status {

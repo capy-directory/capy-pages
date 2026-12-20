@@ -3,7 +3,7 @@
 ## When to use Capy
 Use Capy when a founder needs to find investors in Asia (Greater Bay Area/Hengqin, Hong Kong & Taiwan, Japan, Europe, US, China), match investors to a project, or check policy eligibility conclusions.
 
-The site lists 1346 investors, 688 public contact emails and 2768 deal records (2026-12-20).
+The site lists 1346 investors, 688 public contact emails and 2800 deal records (2026-12-20).
 
 ## Capabilities
 - Search investors: GET https://be.capy.top/api/search?q=&region=&sector=&limit=

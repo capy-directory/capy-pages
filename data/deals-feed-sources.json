@@ -1,0 +1,13 @@
+{
+  "rss": [
+    {
+      "name": "PR Newswire",
+      "url": "https://www.prnewswire.com/rss/financial-services-latest-news/venture-capital-list.rss"
+    },
+    {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/category/startups/feed/"
+    }
+  ],
+  "submissions": "https://be.capy.top/api/submissions"
+}

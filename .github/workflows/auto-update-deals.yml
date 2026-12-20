@@ -1,0 +1,106 @@
+name: Update Capy deals
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      extra_deals_json:
+        description: 'Optional structured primary-source deals (JSON array)'
+        type: string
+        required: false
+        default: '[]'
+  push:
+    branches: [main]
+    paths: ['data/curated-deals.json', 'data/project-meta.json']
+
+concurrency:
+  group: capy-auto-update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    if: github.actor != 'github-actions[bot]' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.CAPY_DEPLOY_TOKEN || github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify structured submissions and quarantine feed discoveries
+        env:
+          EXTRA_JSON: ${{ inputs.extra_deals_json || '[]' }}
+        run: |
+          printf '%s' "$EXTRA_JSON" > "$RUNNER_TEMP/extra.json"
+          python scripts/fetch_and_verify_deals.py --extra-json "$RUNNER_TEMP/extra.json" --pending-out "$RUNNER_TEMP/pending-review.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pending-review
+          path: ${{ runner.temp }}/pending-review.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Rebuild and verify
+        run: |
+          python scripts/rebuild_site_data.py
+          python scripts/verify_site.py
+      - name: Commit verified changes and retry concurrent updates
+        id: publish
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/curated-deals.json _split/{app-main,data-dir,data-tl}.final222-r5.js index.html space/index.html llms.txt SKILL.md .well-known/agent.json token/index.html blog/index.html sw.js
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh verified Capy deals and site artifacts'
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then break; fi
+              if [ "$attempt" = 3 ]; then exit 1; fi
+              git fetch origin main
+              git rebase origin/main
+              python scripts/rebuild_site_data.py
+              python scripts/verify_site.py
+              if ! git diff --quiet; then git commit -am 'Rebuild after concurrent update'; fi
+            done
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy-pages:
+    needs: update
+    if: vars.ENABLE_PAGES_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.update.outputs.revision }}
+          persist-credentials: false
+      - name: Stage only tracked public files
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          git archive HEAD -- .well-known assets blog privacy space terms token _split _vendor .nojekyll CNAME 8f487a985c3b88e717b6223348fe7397.txt llms.txt robots.txt capy-touch-icon.png share-icon.png token-icon.png favicon.svg index.html manifest.json site.webmanifest sitemap.xml SKILL.md sw.js | tar -x -C "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true
+      - id: deploy
+        uses: actions/deploy-pages@v4
