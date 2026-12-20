@@ -39,8 +39,10 @@
   const logoFile = path => (path || "").split("/").pop();
 
   function indexFirms() {
-    const names = new Map();
+    const exact = new Map();
+    const aliases = new Map();
     const logos = new Map();
+    const timelineNames = new Map();
     const queries = new Map();
     // Only use an alias or logo when it identifies a single directory record.
     function add(map, key, zh) {
@@ -48,18 +50,25 @@
     }
     for (const {zh, en, logo} of records("dir-records-json", ["zh", "en", "logo"])) {
       if (!zh) continue;
-      add(names, normalize(zh), zh);
-      add(names, normalize(en), zh);
+      for (const name of [normalize(zh), normalize(en)]) {
+        add(exact, name, zh);
+        if (name.includes("/")) {
+          for (const alias of name.split(/\s*\/\s*/)) add(aliases, alias, zh);
+        }
+      }
       add(logos, logoFile(logo), zh);
+    }
+    function resolveName(firm, logo) {
+      const key = normalize(firm);
+      const base = key.replace(/\s*[(（][^()（）]*[)）]$/, "");
+      return exact.get(key) || exact.get(base) || aliases.get(key) || aliases.get(base) || logos.get(logoFile(logo));
     }
     const counts = new Map();
     for (const {firm, round, logo, offlist} of records("tl-deals-json", ["firm", "round", "logo", "offlist"])) {
       if (!firm || offlist) continue;
-      const key = normalize(firm);
-      const base = key.replace(/\s*[(（][^()（）]*[)）]$/, "");
-      const zh = names.get(key) || names.get(base) || logos.get(logoFile(logo));
+      const zh = resolveName(firm, logo);
       if (!zh) continue;
-      add(names, key, zh);
+      add(timelineNames, normalize(firm), zh);
       const acq = /收购/.test(round || "");
       // setQuery accepts one string. Prefer investments, then the spelling
       // with the most matching deals (e.g. Coatue Management over 寇图资本).
@@ -71,7 +80,22 @@
         queries.set(zh, {firm, acq, count});
       }
     }
+    // Menu callbacks only supply a name. Retain unambiguous logo matches too.
+    const names = firm => timelineNames.get(normalize(firm)) || resolveName(firm);
     return {names, queries};
+  }
+
+  function wrapDirectory(names) {
+    const original = window.__dirGotoFirm;
+    if (typeof original !== "function" || original.__capyWrapped) return;
+    function gotoFirm(firm) {
+      const resolved = names(firm) || firm;
+      navigate("directory");
+      byId("ac-clear")?.click();
+      return original.call(this, resolved);
+    }
+    gotoFirm.__capyWrapped = true;
+    window.__dirGotoFirm = gotoFirm;
   }
 
   function showDeals({firm, acq}) {
@@ -114,26 +138,38 @@
     if (!list && !rows) return;
     consumeAction();
     const {names, queries} = indexFirms();
+    wrapDirectory(names);
     const labels = {
-      zh: ["在时间线查看相关出手 →", "在名录中查看"],
-      en: ["View related deals →", "View in directory"],
-      ja: ["関連する取引を見る →", "名簿で見る"],
-      pt: ["Ver operações relacionadas →", "Ver no diretório"],
-      ko: ["관련 거래 보기 →", "목록에서 보기"]
+      zh: ["在时间线查看相关出手", "在名录中查看"],
+      en: ["View related deals", "View in directory"],
+      ja: ["関連する取引を見る", "名簿で見る"],
+      pt: ["Ver operações relacionadas", "Ver no diretório"],
+      ko: ["관련 거래 보기", "목록에서 보기"]
     };
     const label = () => labels[document.documentElement.lang.split("-")[0]] || labels.zh;
     observe(list, () => {
-      for (const body of list.querySelectorAll(".record[data-firm] .record-deals .portfolio-body")) {
-        if (body.querySelector(".capy-show-deals")) continue;
-        const card = body.closest(".record[data-firm]");
-        const query = queries.get(names.get(normalize(card?.dataset.firm)));
+      const copy = label();
+      for (const card of list.querySelectorAll(".record[data-firm]")) {
+        if (card.querySelector(".capy-show-deals")) continue;
+        const firm = card.dataset.firm;
+        const query = queries.get(firm) || queries.get(names(firm));
         if (!query) continue;
+        const body = card.querySelector(".record-deals .portfolio-body");
         const button = document.createElement("button");
         button.type = "button";
         button.className = "capy-show-deals";
-        button.textContent = label()[0];
+        const count = copy === labels.zh ? "（" + query.count + "）" : " (" + query.count + ")";
+        button.textContent = copy[0] + (body ? "" : count) + " →";
         button.addEventListener("click", () => showDeals(query));
-        body.appendChild(button);
+        if (body) {
+          body.appendChild(button);
+        } else {
+          // The first batch of cards predates the timeline's deal panels.
+          const row = document.createElement("div");
+          row.className = "capy-card-deals-row";
+          row.appendChild(button);
+          card.appendChild(row);
+        }
       }
     });
 
@@ -141,7 +177,7 @@
     function resolve(cell) {
       const row = cell?.closest("tr[data-firm]");
       if (!row || row.hasAttribute("data-offlist") || row.classList.contains("tl-grouped-row")) return;
-      return names.get(normalize(row.dataset.firm));
+      return names(row.dataset.firm);
     }
     observe(rows, () => {
       for (const cell of rows.querySelectorAll('td[data-k="firm"] .tl-firm')) {
@@ -157,8 +193,6 @@
       const zh = resolve(event.target.closest?.('td[data-k="firm"]'));
       if (!zh || typeof window.__dirGotoFirm !== "function") return;
       event.preventDefault();
-      navigate("directory");
-      byId("ac-clear")?.click();
       window.__dirGotoFirm(zh);
     }
     rows.addEventListener("click", visit);
