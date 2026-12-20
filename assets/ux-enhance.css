@@ -240,3 +240,405 @@
     min-width: 0;
   }
 }
+
+/* ==========================================================================
+   Silicon Valley Flagship AI Hero Banner (Synthesized from 40+ Top SV Sites)
+   Preserves Capy's original stylized capybara-in-suit + tangerine + golden
+   river IP (capy-hero.webp), elevated 100x via:
+   - Left-aligned 1120px editorial rail (ClickHouse / Cursor / Sierra / Stripe)
+     so text & search NEVER collide with the capybara's face on the right!
+   - Multi-stop radial contrast scrim + 2% hairline grid (Saronic / Linear)
+   - Live tabular-nums telemetry eyebrow (Stripe / Ramp / Kraken)
+   - Poised medium-weight display type (Vercel / OpenAI / Harvey / Anduril)
+   - ONE Raycast/Perplexity specular AI command bar (zero competing bubbles)
+   - De-stacked quiet single utility line + monochrome institutional proof bar
+   ========================================================================== */
+section.hero {
+  --hairline: 1px;
+  position: relative;
+  min-height: clamp(540px, 66vh, 660px);
+  display: flex;
+  align-items: center;
+  padding: 96px max(20px, calc((100vw - 1120px) / 2)) 54px;
+  background: #08090a;
+  isolation: isolate;
+}
+@media (min-resolution: 2dppx) {
+  section.hero { --hairline: 0.5px; }
+}
+
+/* Preserve Capy's original stylized capybara + tangerine + golden river, framed cleanly on the right */
+section.hero::after {
+  left: -24px;
+  right: -24px;
+  top: -14%;
+  height: 128%;
+  background: url("/assets/capy-hero.webp?v=final222") 82% 62% / cover no-repeat;
+  filter: brightness(0.94) contrast(1.06) saturate(1.04);
+  opacity: 1;
+}
+
+/* Off-center Sierra/Saronic multi-stop scrim: crisp dark stage on left, full luminous capybara on right, seamless bottom dissolve */
+section.hero::before {
+  background:
+    radial-gradient(ellipse 64% 88% at 24% 46%, rgba(8, 9, 10, 0.9) 0%, rgba(8, 9, 10, 0.64) 48%, rgba(8, 9, 10, 0.14) 80%, transparent 100%),
+    radial-gradient(ellipse 58% 36% at 28% -8%, rgba(255, 255, 255, 0.065) 0%, transparent 72%),
+    linear-gradient(to bottom, rgba(8, 9, 10, 0.45) 0%, transparent 20%, transparent 68%, #08090a 100%);
+}
+:root[data-theme="dark"] section.hero::before {
+  background:
+    radial-gradient(ellipse 64% 88% at 24% 46%, rgba(8, 9, 10, 0.9) 0%, rgba(8, 9, 10, 0.64) 48%, rgba(8, 9, 10, 0.14) 80%, transparent 100%),
+    radial-gradient(ellipse 58% 36% at 28% -8%, rgba(255, 255, 255, 0.065) 0%, transparent 72%),
+    linear-gradient(to bottom, rgba(8, 9, 10, 0.45) 0%, transparent 20%, transparent 68%, var(--bg) 100%);
+}
+
+/* Whisper-subtle 2.5% architectural hairline grid under the left editorial zone (Linear / Saronic / Framer) */
+section.hero .hero-river {
+  inset: 0;
+  height: 100%;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: left top;
+  -webkit-mask-image: radial-gradient(ellipse 58% 72% at 28% 42%, #000 0%, transparent 92%);
+  mask-image: radial-gradient(ellipse 58% 72% at 28% 42%, #000 0%, transparent 92%);
+  animation: none !important;
+}
+section.hero .hero-river::before,
+section.hero .hero-river::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Left-aligned Silicon Valley editorial stage locked to the 1120px navbar rail */
+section.hero > div:not(.hero-river) {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Live borderless telemetry eyebrow (Stripe / Ramp / Kraken) */
+section.hero .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 22px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(242, 243, 240, 0.6);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+section.hero .hero-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff8a1e;
+  box-shadow: 0 0 0 3px rgba(255, 138, 30, 0.18), 0 0 10px rgba(255, 138, 30, 0.85);
+  flex: none;
+  animation: capy-hero-pulse 2.6s ease-in-out infinite;
+}
+@keyframes capy-hero-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 138, 30, 0.18), 0 0 10px rgba(255, 138, 30, 0.8); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 138, 30, 0.03), 0 0 14px rgba(255, 138, 30, 0.95); }
+}
+
+/* Monumental yet poised medium-weight display H1 (Vercel / OpenAI / Harvey / Linear) */
+section.hero h1 {
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp(2.65rem, 5vw, 4.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  text-align: left;
+  filter: none;
+}
+section.hero h1 span.h-line1 {
+  background: linear-gradient(180deg, #ffffff 22%, rgba(255, 255, 255, 0.74) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 500;
+}
+section.hero h1 span.h-line2 {
+  background: none;
+  -webkit-text-fill-color: rgba(208, 214, 224, 0.82);
+  color: rgba(208, 214, 224, 0.82);
+  font-weight: 400;
+}
+section.hero h1 span.h-line2 .kw {
+  background: linear-gradient(95deg, #ffb45c 0%, #ff7a1a 58%, #ff6000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}
+
+section.hero .hero-copy {
+  margin: 18px 0 0;
+  max-width: 48ch;
+  text-align: left;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.62;
+  font-weight: 400;
+  color: rgba(208, 214, 224, 0.72);
+}
+
+/* THE ONE & ONLY flagship AI command bar (Perplexity / Raycast / Replit / Lovable / Cerebras WCAG 6.2:1 CTA) */
+section.hero .hero-search {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 600px;
+  min-height: 60px;
+  margin: 30px 0 0;
+  padding: 7px 7px 7px 20px;
+  border-radius: 16px;
+  background: rgba(14, 15, 18, 0.84);
+  border: 0;
+  box-shadow:
+    inset 0 0 0 var(--hairline) rgba(255, 255, 255, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    0 20px 48px -12px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  transition: box-shadow 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+section.hero .hero-search::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 28px;
+  background: rgba(255, 122, 26, 0.085);
+  filter: blur(44px);
+}
+section.hero .hero-search:hover {
+  background: rgba(17, 18, 22, 0.88);
+  box-shadow:
+    inset 0 0 0 var(--hairline) rgba(255, 177, 153, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    0 22px 52px -12px rgba(0, 0, 0, 0.75);
+}
+section.hero .hero-search:focus-within {
+  background: rgba(17, 18, 22, 0.92);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 122, 26, 0.75),
+    0 0 0 3px rgba(255, 122, 26, 0.16),
+    0 22px 52px -12px rgba(0, 0, 0, 0.75);
+}
+section.hero .hero-search [type="text"] {
+  font-size: 15.5px;
+  color: #f7f8f8;
+}
+section.hero .hero-search [type="text"]::placeholder {
+  color: rgba(164, 170, 180, 0.72);
+  transition: opacity 0.32s ease;
+}
+section.hero .hero-search.ph-swap [type="text"]::placeholder {
+  opacity: 0;
+}
+section.hero .hero-ask-btn {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: 0;
+  background: linear-gradient(180deg, #ff8f2e 0%, #ff7312 100%);
+  color: #140901;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 18px -6px rgba(255, 122, 26, 0.55);
+  transition: filter 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+section.hero .hero-ask-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+section.hero .hero-ask-btn:active {
+  transform: translateY(0);
+}
+
+/* De-stacked single quiet utility row below search (ZERO extra bubbles) */
+section.hero .hero-util-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 16px 0 0;
+  max-width: 580px;
+}
+section.hero .hero-skill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  font-size: 12.5px;
+  color: rgba(208, 214, 224, 0.5);
+  transition: color 0.16s ease;
+}
+section.hero .hero-skill:hover {
+  color: rgba(247, 248, 248, 0.9);
+}
+section.hero .hero-skill code {
+  color: inherit;
+}
+section.hero .hero-copy-btn {
+  width: 26px;
+  height: 26px;
+  color: rgba(208, 214, 224, 0.6);
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+section.hero .hero-copy-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+section.hero .hero-util-sep {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+  user-select: none;
+}
+section.hero .hero-dirlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(208, 214, 224, 0.66);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-underline-offset: 4px;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+section.hero .hero-dirlink::after {
+  content: "→";
+  color: #ff8a1e;
+  font-size: 12px;
+  text-decoration: none;
+}
+section.hero .hero-dirlink:hover {
+  color: #ffffff;
+  text-decoration-color: #ff8a1e;
+}
+
+/* Whisper-quiet institutional proof bar anchored at bottom hairline of hero (Linear / Vercel / Affinity) */
+section.hero .hero-proof {
+  width: 100%;
+  margin: 56px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(242, 243, 240, 0.42);
+}
+section.hero .hero-proof-label {
+  color: rgba(255, 138, 30, 0.78);
+}
+section.hero .hero-proof span {
+  white-space: nowrap;
+}
+
+/* Ultrawide (>1600px): keep capybara framed cleanly without over-zooming */
+@media (min-width: 1601px) {
+  section.hero {
+    min-height: 640px;
+  }
+  section.hero::after {
+    background-position: 78% 60%;
+  }
+}
+
+/* Tablet (641px - 1024px) */
+@media (max-width: 1024px) and (min-width: 641px) {
+  section.hero {
+    min-height: 520px;
+    padding: 88px 24px 48px;
+  }
+  section.hero::after {
+    background-position: 88% 66%;
+  }
+  section.hero h1 {
+    font-size: clamp(2.35rem, 4.8vw, 3.35rem);
+  }
+  section.hero .hero-search {
+    max-width: 500px;
+  }
+}
+
+/* Mobile (<=640px): single column with full-contrast dark veil so typography is razor-sharp */
+@media (max-width: 640px) {
+  section.hero {
+    min-height: 460px;
+    padding: 36px 16px 40px;
+  }
+  section.hero::after {
+    background-position: 78% 72%;
+  }
+  section.hero::before,
+  :root[data-theme="dark"] section.hero::before {
+    background:
+      linear-gradient(to bottom, rgba(8, 9, 10, 0.78) 0%, rgba(8, 9, 10, 0.68) 60%, var(--bg) 100%);
+  }
+  section.hero .hero-eyebrow {
+    margin-bottom: 16px;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+  section.hero h1 {
+    font-size: clamp(2rem, 8.6vw, 2.75rem);
+    line-height: 1.12;
+  }
+  section.hero h1 span.h-line1,
+  section.hero h1 span.h-line2 {
+    white-space: normal;
+  }
+  section.hero .hero-copy {
+    margin-top: 14px;
+    font-size: 0.96rem;
+  }
+  section.hero .hero-search {
+    max-width: 100%;
+    min-height: 52px;
+    margin-top: 22px;
+    padding: 5px 5px 5px 14px;
+    border-radius: 13px;
+  }
+  section.hero .hero-ask-btn {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  section.hero .hero-util-row {
+    gap: 8px 12px;
+  }
+  section.hero .hero-util-sep {
+    display: none;
+  }
+  section.hero .hero-proof {
+    margin-top: 32px;
+    padding-top: 16px;
+    gap: 6px 14px;
+    font-size: 10px;
+  }
+}

@@ -1,6 +1,6 @@
-// Site SHA-256: 51adcda0e122b481deba5a93b1461ab63388415fec99493bfc23c941e3a5bb2e
-const CACHE_STATIC = "capy-static-v15";
-const CACHE_SHELL = "capy-shell-v15";
+// Site SHA-256: baec70961e27820d5dd7b5d2b0aa85c20da7bd6e15667f0ee2dab36c1d35145f
+const CACHE_STATIC = "capy-static-v17";
+const CACHE_SHELL = "capy-shell-v17";
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(
