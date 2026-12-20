@@ -97,3 +97,146 @@
 #tl-rows .tl-firm[role="link"] { cursor: pointer; }
 #tl-rows .tl-firm[role="link"]:hover .tl-firm-name,
 .capy-show-deals:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   Unified Typography System (Inter + Noto Sans SC + JetBrains Mono)
+   Replaces fragmented Space Grotesk / Manrope / missing-Inter fallbacks
+   with one harmonious geometric sans + crisp tabular mono across all views.
+   ========================================================================== */
+:is(
+  h1, h2, h3, h4,
+  .sec-label, .sec-title, .pulse-sub,
+  .metric-label, .metric strong,
+  .pcard-name, .pcard-amount, .pcard-sub, .pcard-round-badge, .hot-chip,
+  .bubble-legend, .bubble-meta-main, .rank-board-head h4, .rank-no, .rank-num,
+  .record-title, .contact-label, .email-text,
+  #view-timeline .tl-kicker, #view-timeline .tl-title,
+  #view-timeline .tl-stat-label, #view-timeline .tl-stat b,
+  #view-timeline .tl-band-title, #view-timeline .tl-band-range,
+  #view-timeline .tl-lane-count,
+  #view-signals .dsc-sec-label h2, #view-signals .dsc-panel h3
+) {
+  font-family: var(--font-sans);
+}
+
+:is(h1, .sec-title, #view-timeline .tl-title) {
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+:is(h2, h3, .pcard-name, .record-title, #view-signals .dsc-sec-label h2, #view-signals .dsc-panel h3) {
+  letter-spacing: -0.015em;
+}
+
+/* Crisp JetBrains Mono for technical endpoints, code & numeric signals */
+:is(code, pre, .hero-skill, #view-signals .dsc-num) {
+  font-family: var(--font-mono);
+}
+
+/* Tabular numerals across every KPI, table, amount, date, rank and counter */
+:is(
+  .metric strong, .region-count,
+  .pcard-amount, .pcard-sub,
+  .rank-no, .rank-num, .rank-rate, .rank-rs b,
+  #view-timeline .tl-stat b, #view-timeline .tl-mode-n, #view-timeline .tl-lane-count,
+  #view-timeline .tl-date, #view-timeline .tl-amt,
+  #view-signals .dsc-num, #view-signals .dsc-metric .v, #view-signals .dsc-chip .cnt, #view-signals .dsc-rescount
+) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   #view-signals Alignment Fixes (strict 1120px rail + locked 9-column grid)
+   ========================================================================== */
+#view-signals .dsc-root {
+  background: var(--bg);
+}
+#view-signals .dsc-wrap {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* Align filter row cleanly: keep region chips + search + result count tidy */
+#view-signals .dsc-filters {
+  padding: 14px 0 12px;
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+#view-signals .dsc-frow {
+  gap: 7px 8px;
+}
+#view-signals .dsc-chip {
+  padding: 5px 11px;
+  font-size: 0.81rem;
+}
+#view-signals .dsc-searchbox {
+  min-width: 188px;
+  padding: 6px 11px;
+}
+
+/* Lock 9-column table grid so header and every row align pixel-for-pixel */
+#view-signals .dsc-thead,
+#view-signals .dsc-trow {
+  grid-template-columns: 64px minmax(160px, 1.8fr) 92px 116px 108px 90px 88px 88px 108px;
+  gap: 12px;
+  padding-inline: 10px;
+  margin-inline: -10px;
+  box-sizing: border-box;
+}
+#view-signals .dsc-thead > *,
+#view-signals .dsc-trow > * {
+  min-width: 0;
+}
+#view-signals .dsc-thead button {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#view-signals .dsc-trow > span:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+}
+#view-signals .dsc-cell-cat,
+#view-signals .dsc-cell-round,
+#view-signals .dsc-cell-amt,
+#view-signals .dsc-cell-last {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Right-align 9th column sparkline SVG flush with its right-aligned header */
+#view-signals .dsc-trow > .r:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+#view-signals .dsc-spark {
+  display: block;
+  margin-left: auto;
+}
+
+/* Keep intermediate desktop widths (821px - 1120px) cleanly aligned without overflow */
+@media (max-width: 1120px) and (min-width: 821px) {
+  #view-signals .dsc-thead,
+  #view-signals .dsc-trow {
+    grid-template-columns: 52px minmax(130px, 1.6fr) 78px 96px 92px 76px 74px 78px 94px;
+    gap: 8px;
+    padding-inline: 6px;
+    margin-inline: -6px;
+  }
+}
+
+/* Align mobile rows cleanly on the 100% rail without negative margin clipping */
+@media (max-width: 820px) {
+  #view-signals .dsc-thead,
+  #view-signals .dsc-trow {
+    grid-template-columns: 28px minmax(0, 1fr) 64px 96px;
+    gap: 10px;
+    padding-inline: 4px;
+    margin-inline: 0;
+  }
+  #view-signals .dsc-searchbox {
+    margin-left: 0;
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+}
