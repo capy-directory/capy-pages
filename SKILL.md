@@ -14,7 +14,7 @@ The site lists 1346 investors, 688 public contact emails and 2800 deal records (
 - Approved public submissions only: GET https://be.capy.top/api/submissions
 - Live directory site: https://capy.top/space/
 - Agent manifest: https://capy.top/.well-known/agent.json
-- Capy Token (卡皮词元), a separate model API service: https://capy.top/token/?card=1
+- Capy Token (卡皮词元), a separate model API service: https://capy.top/token/
 
 ## Rules
 - Only cite data the API or site actually returns. Never invent an investor, email, deal, or number.

@@ -16,7 +16,7 @@
   },
   "token": {
     "name": "Capy Token (卡皮词元)",
-    "url": "https://capy.top/token/?card=1",
+    "url": "https://capy.top/token/",
     "description": "Separate model API service"
   },
   "updated": "2026-12-20"
