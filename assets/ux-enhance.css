@@ -164,6 +164,10 @@ section.hero h1#page-title span.h-line2 {
   color: rgba(255, 255, 255, 0.78);
   -webkit-text-fill-color: rgba(255, 255, 255, 0.78);
 }
+section.hero:lang(zh) h1#page-title span.h-line2 {
+  color: rgba(255, 184, 112, 0.72);
+  -webkit-text-fill-color: rgba(255, 184, 112, 0.72);
+}
 section.hero h1#page-title span.h-line2 .kw {
   font-weight: 640;
   background-image: linear-gradient(135deg, #ffd194 0%, #ff9336 52%, #eb6810 100%);
@@ -358,8 +362,7 @@ section.hero h1#page-title span.h-line2 .kw {
   section.hero {
     width: calc(100% + 32px);
     margin-inline: -16px;
-    min-height: 432px;
-    padding: 54px 20px 44px;
+    min-height: auto;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -372,56 +375,79 @@ section.hero h1#page-title span.h-line2 .kw {
     right: 0;
     top: 0;
     height: 100%;
-    background-size: auto 256px;
-    background-position: 73% 100%;
-    filter: brightness(0.84) contrast(1.04);
+    background-position: 78% 100%;
+    filter: brightness(0.92) contrast(1.03);
   }
-  section.hero::before {
-    background:
-      linear-gradient(180deg, rgba(7, 8, 10, 0.88) 0%, rgba(7, 8, 10, 0.62) 38%,
-        rgba(7, 8, 10, 0.24) 68%, rgba(7, 8, 10, 0.64) 88%, var(--bg) 100%),
-      radial-gradient(ellipse 72% 42% at 50% 18%, rgba(255, 146, 52, 0.10), transparent 72%);
-  }
+  section.hero > div { text-align: left; }
   section.hero h1#page-title {
-    font-size: clamp(2rem, 8.4vw, 2.5rem);
+    margin: 0;
+    font-size: clamp(1.95rem, 8.2vw, 2.45rem);
     line-height: 1.24;
-    letter-spacing: 0.015em;
+    letter-spacing: 0.01em;
+  }
+  section.hero:is(:lang(en), :lang(pt)) h1#page-title {
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  section.hero .hero-copy, section.hero .hero-search,
+  section.hero .hero-skill, section.hero .hero-dirlink {
+    text-align: left;
+    margin-inline: 0;
+    max-width: none;
   }
   section.hero .hero-copy {
-    margin-top: 14px;
+    margin-top: 10px;
     font-size: 14.5px;
     font-weight: 400;
-    letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.70);
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.68);
   }
   section.hero .hero-search {
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 560px;
     margin-top: 26px;
-    padding: 5px 5px 5px 18px;
+    padding: 4px 4px 4px 14px;
+    gap: 6px;
+    border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(14, 16, 20, 0.76);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 16px 36px -14px rgba(0, 0, 0, 0.72);
   }
   section.hero #hero-ask-input {
+    min-width: 0;
+    flex: 1 1 auto;
     font-size: 16px;
+    padding-inline: 2px;
     color: #fff;
   }
   section.hero #hero-ask-input::placeholder {
-    font-size: 14.5px;
+    font-size: 13.5px;
     color: rgba(255, 255, 255, 0.60);
   }
   section.hero .hero-ask-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
     min-height: 44px;
-    padding: 0 18px;
+    padding: 0 14px;
     font-size: 13.5px;
     font-weight: 600;
+    border-radius: 999px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
-  section.hero .hero-skill { margin-top: 16px; gap: 6px; padding: 0; opacity: 0.80; }
+  section.hero .hero-skill {
+    justify-content: flex-start;
+    margin-top: 14px;
+    gap: 6px;
+    padding: 0;
+    opacity: 0.80;
+  }
   section.hero .hero-skill code { font-size: clamp(11px, 3.1vw, 13px); }
   section.hero .hero-dirlink {
     display: inline-flex;
+    justify-content: flex-start;
     align-items: center;
-    margin-top: 8px;
+    margin-top: 4px;
     font-size: 13.5px;
     letter-spacing: 0.02em;
     color: rgba(255, 255, 255, 0.88);
@@ -647,22 +673,24 @@ section.hero h1#page-title span.h-line2 .kw {
   .pfoot-soc { min-width: 44px; }
 }
 
-/* Let long translated questions wrap the button onto its own row. */
-@media (max-width: 540px) {
-  section.hero:is(:lang(en), :lang(ja), :lang(pt), :lang(ko)) .hero-search {
-    flex-wrap: wrap;
-    padding: 5px;
-    border-radius: 28px;
+/* Anchor the fade to the illustration even when the text above changes height. */
+@media (max-width: 560px) {
+  section.hero { padding: 34px 16px 190px; }
+  section.hero::after { background-size: auto 192px; }
+  section.hero::before {
+    background:
+      linear-gradient(to top, var(--bg) 0px, rgba(7, 8, 10, 0) 30px, rgba(7, 8, 10, 0) 174px, #07080a 204px),
+      radial-gradient(ellipse 80% 38% at 20% 10%, rgba(255, 146, 52, 0.08), transparent 70%);
   }
-  section.hero:is(:lang(en), :lang(ja), :lang(pt), :lang(ko)) #hero-ask-input {
-    flex-basis: min(100%, 344px);
-    padding-inline: 12px;
-  }
-  section.hero:is(:lang(en), :lang(ja), :lang(pt), :lang(ko)) .hero-ask-btn { flex-grow: 1; }
 }
-@media (max-width: 389px) {
-  section.hero:is(:lang(en), :lang(pt)) .hero-search { margin-inline: -10px; }
-  section.hero:is(:lang(en), :lang(pt)) #hero-ask-input { padding-inline: 8px; }
+@media (min-width: 561px) and (max-width: 768px) {
+  section.hero { padding: 42px 16px 236px; }
+  section.hero::after { background-size: auto 252px; }
+  section.hero::before {
+    background:
+      linear-gradient(to top, var(--bg) 0px, rgba(7, 8, 10, 0) 36px, rgba(7, 8, 10, 0) 226px, #07080a 260px),
+      radial-gradient(ellipse 80% 38% at 20% 10%, rgba(255, 146, 52, 0.08), transparent 70%);
+  }
 }
 
 @media (max-width: 640px) {

@@ -1,6 +1,6 @@
-// Site SHA-256: c9ad08ce71fdff88ee9e6464eea36c3cc69721396800ce4b35cfb8ef2d957d01
-const CACHE_STATIC = "capy-static-v25";
-const CACHE_SHELL = "capy-shell-v25";
+// Site SHA-256: 5da862558b6ca91ca7f85ff61f47dbd3e1f3f2ed718cc69765e4efe2c3c031f8
+const CACHE_STATIC = "capy-static-v26";
+const CACHE_SHELL = "capy-shell-v26";
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -27,16 +27,25 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (u.pathname === "/" || u.pathname === "/space" || u.pathname === "/space/") {
-    e.respondWith(
-      caches.open(CACHE_SHELL).then((c) =>
-        c.match(req).then((hit) => {
-          const net = fetch(req).then((r) => {
-            if (r && r.status === 200) c.put(req, r.clone());
-            return r;
-          }).catch(() => hit);
-          return hit || net;
-        })
-      )
-    );
+    e.respondWith((async () => {
+      let response;
+      try {
+        response = await fetch(req);
+      } catch (error) {
+        const hit = await caches.match(req, { cacheName: CACHE_SHELL });
+        if (hit) return hit;
+        throw error;
+      }
+      if (response.status !== 200) {
+        const hit = await caches.match(req, { cacheName: CACHE_SHELL });
+        return hit || response;
+      }
+      // A cache write failure must not discard a fresh page.
+      try {
+        const cache = await caches.open(CACHE_SHELL);
+        await cache.put(req, response.clone());
+      } catch (error) {}
+      return response;
+    })());
   }
 });
