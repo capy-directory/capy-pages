@@ -294,9 +294,113 @@ section.hero h1#page-title span.h-line2 .kw {
   }
 }
 
-/* On light desktops the last 34px of the hero are clear of the link. */
+/* The base stylesheet explicitly restarts three animations during theme changes. */
+section.hero::after,
+section.hero .hero-river,
+html.theme-switching section.hero::after,
+html.theme-switching section.hero .hero-river,
+html.theme-switching section.hero .hero-river::after {
+  animation: none !important;
+}
+section.hero .hero-river,
+html.theme-switching section.hero .hero-river {
+  background: none !important;
+}
+section.hero .hero-river::before,
+section.hero .hero-river::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+section.hero .hero-river::before {
+  inset: -20% -15% -10%;
+  width: auto;
+  height: auto;
+  background: radial-gradient(ellipse 58% 68% at 62% 78%, rgba(255, 178, 76, 0.22) 0%, rgba(255, 136, 36, 0.09) 46%, transparent 74%);
+  filter: blur(18px);
+}
+section.hero .hero-river::after {
+  inset: auto 0 18% 0;
+  width: 100%;
+  height: 28px;
+  border-radius: 0;
+  box-shadow: none;
+  background: radial-gradient(ellipse 42% 100% at 50% 50%, rgba(255, 214, 140, 0.16), transparent 72%);
+  filter: blur(8px);
+}
+
+section.hero .hero-search {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 16px 36px -14px rgba(0, 0, 0, 0.72);
+}
+section.hero .hero-search:hover,
+section.hero .hero-search:focus-within {
+  border-color: rgba(255, 179, 95, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 187, 0.18), 0 0 0 3px rgba(255, 145, 42, 0.14),
+              0 12px 36px rgba(0, 0, 0, 0.32), 0 0 42px rgba(255, 139, 38, 0.18);
+}
+section.hero #hero-ask-input, section.hero .hero-ask-btn { min-height: 44px; }
+section.hero .hero-ask-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+section.hero .hero-ask-btn:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 4px 18px rgba(255, 122, 26, 0.32);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes capyGoldSheen {
+    from { transform: translate3d(-4%, 2%, 0) scaleX(0.96); opacity: 0.52; }
+    to { transform: translate3d(4%, -2%, 0) scaleX(1.06); opacity: 0.94; }
+  }
+  @keyframes capyWaterGlide {
+    from { transform: translate3d(-16%, 2px, 0); opacity: 0.42; }
+    to { transform: translate3d(16%, -2px, 0); opacity: 0.88; }
+  }
+  @keyframes capyHeroRise {
+    from { opacity: 0.01; transform: translate3d(0, 6px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  section.hero .hero-river::before { animation: capyGoldSheen 10s ease-in-out infinite alternate; }
+  section.hero .hero-river::after { animation: capyWaterGlide 13s ease-in-out infinite alternate; }
+  section.hero .hero-search { transition: border-color 200ms ease, box-shadow 200ms ease; }
+  section.hero .hero-ask-btn { transition: transform 160ms ease, box-shadow 160ms ease; }
+  section.hero .hero-ask-btn:hover { transform: translateY(-1px); }
+  section.hero .hero-ask-btn:active { transform: scale(0.98); }
+
+  section.hero h1#page-title, section.hero .hero-copy, section.hero .hero-search,
+  section.hero .hero-skill, section.hero .hero-dirlink {
+    animation: capyHeroRise 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  section.hero h1#page-title { animation-delay: 0ms; }
+  section.hero .hero-copy { animation-delay: 45ms; }
+  section.hero .hero-search { animation-delay: 90ms; }
+  section.hero .hero-skill { animation-delay: 130ms; }
+  section.hero .hero-dirlink { animation-delay: 165ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.hero, section.hero::after, section.hero .hero-river,
+  section.hero .hero-river::before, section.hero .hero-river::after,
+  section.hero h1#page-title, section.hero .hero-copy, section.hero .hero-search,
+  section.hero .hero-ask-btn, section.hero .hero-skill, section.hero .hero-dirlink {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Keep the link above the final 34px of the desktop fade in both themes. */
 @media (min-width: 769px) {
-  html[data-theme="light"] section.hero::before {
+  section.hero {
+    padding-top: clamp(64px, 6.2vw, 84px);
+    padding-bottom: 38px;
+  }
+  section.hero .hero-copy { margin-top: 14px; }
+  section.hero .hero-search { margin-top: 22px; }
+  section.hero .hero-skill { margin-top: 12px; }
+  section.hero .hero-dirlink { margin-top: 6px; }
+  section.hero::before {
     background:
       radial-gradient(ellipse 60% 45% at 50% 0%, rgba(255, 122, 26, 0.14), transparent 70%),
       linear-gradient(180deg, transparent 55%, rgba(7, 8, 10, 0.72) calc(100% - 34px), var(--bg) 100%),
@@ -306,6 +410,11 @@ section.hero h1#page-title span.h-line2 .kw {
       radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.6px) 0 0 / 28px 28px;
   }
   html[data-theme="light"] section.hero .hero-dirlink { color: rgba(255, 255, 255, 0.88); }
+}
+
+/* Reserve the illustration on wide screens once the longest title fits beside it. */
+@media (min-width: 1360px) {
+  section.hero { padding-inline: 16px 44vw; }
 }
 
 /* The shared shell uses two rows on mobile. Keep sticky offsets and hash
@@ -362,6 +471,7 @@ section.hero h1#page-title span.h-line2 .kw {
   section.hero {
     width: calc(100% + 32px);
     margin-inline: -16px;
+    padding: 26px 16px 225px;
     min-height: auto;
     display: flex;
     flex-direction: column;
@@ -375,9 +485,16 @@ section.hero h1#page-title span.h-line2 .kw {
     right: 0;
     top: 0;
     height: 100%;
+    background-size: auto 252px;
     background-position: 78% 100%;
-    filter: brightness(0.92) contrast(1.03);
+    filter: brightness(0.94) contrast(1.03);
   }
+  section.hero::before {
+    background:
+      linear-gradient(to top, var(--bg) 0px, rgba(7, 8, 10, 0) 32px, rgba(7, 8, 10, 0) 214px, #07080a 244px),
+      radial-gradient(ellipse 80% 38% at 20% 10%, rgba(255, 146, 52, 0.08), transparent 70%);
+  }
+  section.hero .hero-river { height: 152px; }
   section.hero > div { text-align: left; }
   section.hero h1#page-title {
     margin: 0;
@@ -412,7 +529,6 @@ section.hero h1#page-title span.h-line2 .kw {
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(14, 16, 20, 0.76);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 16px 36px -14px rgba(0, 0, 0, 0.72);
   }
   section.hero #hero-ask-input {
     min-width: 0;
@@ -433,14 +549,12 @@ section.hero h1#page-title span.h-line2 .kw {
     font-size: 13.5px;
     font-weight: 600;
     border-radius: 999px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
   section.hero .hero-skill {
     justify-content: flex-start;
     margin-top: 14px;
     gap: 6px;
     padding: 0;
-    opacity: 0.80;
   }
   section.hero .hero-skill code { font-size: clamp(11px, 3.1vw, 13px); }
   section.hero .hero-dirlink {
@@ -675,22 +789,35 @@ section.hero h1#page-title span.h-line2 .kw {
 
 /* Anchor the fade to the illustration even when the text above changes height. */
 @media (max-width: 560px) {
-  section.hero { padding: 34px 16px 190px; }
-  section.hero::after { background-size: auto 192px; }
+  section.hero { padding: 22px 16px 171px; }
+  section.hero .hero-copy { margin-top: 8px; }
+  section.hero .hero-search { margin-top: 14px; }
+  section.hero .hero-skill { margin-top: 8px; min-height: 32px; }
+  section.hero .hero-copy-btn { min-width: 36px; min-height: 36px; }
+  section.hero .hero-dirlink { margin-top: 0; min-height: 36px; }
+  section.hero::after, html.theme-switching section.hero::after {
+    background-size: auto 186px;
+    background-position: 80% 100%;
+  }
   section.hero::before {
     background:
-      linear-gradient(to top, var(--bg) 0px, rgba(7, 8, 10, 0) 30px, rgba(7, 8, 10, 0) 174px, #07080a 204px),
+      linear-gradient(to top, var(--bg) 0px, rgba(7, 8, 10, 0) 26px, rgba(7, 8, 10, 0) 166px, #07080a 190px),
       radial-gradient(ellipse 80% 38% at 20% 10%, rgba(255, 146, 52, 0.08), transparent 70%);
   }
+  section.hero .hero-river { height: 128px; }
 }
-@media (min-width: 561px) and (max-width: 768px) {
-  section.hero { padding: 42px 16px 236px; }
-  section.hero::after { background-size: auto 252px; }
+@media (max-width: 460px) {
+  section.hero { padding: 20px 16px 147px; }
+  section.hero::after, html.theme-switching section.hero::after {
+    background-size: auto 156px;
+    background-position: 80% 100%;
+  }
   section.hero::before {
     background:
-      linear-gradient(to top, var(--bg) 0px, rgba(7, 8, 10, 0) 36px, rgba(7, 8, 10, 0) 226px, #07080a 260px),
+      linear-gradient(to top, var(--bg) 0px, rgba(7, 8, 10, 0) 22px, rgba(7, 8, 10, 0) 138px, #07080a 160px),
       radial-gradient(ellipse 80% 38% at 20% 10%, rgba(255, 146, 52, 0.08), transparent 70%);
   }
+  section.hero .hero-river { height: 112px; }
 }
 
 @media (max-width: 640px) {

@@ -1,6 +1,6 @@
-// Site SHA-256: 5da862558b6ca91ca7f85ff61f47dbd3e1f3f2ed718cc69765e4efe2c3c031f8
-const CACHE_STATIC = "capy-static-v26";
-const CACHE_SHELL = "capy-shell-v26";
+// Site SHA-256: 34153955b8cda536d5b734ce6cfa4870366ca5449b3ffe653bee7d8834b96029
+const CACHE_STATIC = "capy-static-v27";
+const CACHE_SHELL = "capy-shell-v27";
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -9,19 +9,66 @@ self.addEventListener("activate", (e) => {
     ).then(() => self.clients.claim())
   );
 });
+self.addEventListener("message", (e) => {
+  if (!e.data || e.data.type !== "WARM_TOKEN") return;
+  e.waitUntil(
+    Promise.all([
+      caches.open(CACHE_SHELL).then((c) =>
+        c.match("/token/").then((hit) => hit || fetch("/token/").then((r) => {
+          if (r && r.status === 200) return c.put("/token/", r.clone());
+        }))
+      ),
+      caches.open(CACHE_STATIC).then((c) =>
+        Promise.all(["/token/fonts/inter-400-7.woff2", "/token/brand/capy-wordmark-dark.png"].map((p) =>
+          c.match(p).then((hit) => hit || fetch(p).then((r) => {
+            if (r && r.status === 200) return c.put(p, r.clone());
+          }))
+        ))
+      ),
+    ]).catch(() => {})
+  );
+});
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const u = new URL(req.url);
   if (u.origin !== self.location.origin) return;
-  if (u.pathname.startsWith("/api/") || u.pathname === "/assets/policy_index.json" || u.pathname === "/sw.js") return;
-  if (u.pathname.startsWith("/_split/") || u.pathname.startsWith("/_vendor/") || u.pathname.startsWith("/assets/") || u.pathname === "/share-icon.png" || u.pathname === "/token-icon.png") {
+  if (u.pathname.startsWith("/api/") || u.pathname.startsWith("/token/api/") || u.pathname === "/assets/policy_index.json" || u.pathname === "/sw.js") return;
+  if (
+    u.pathname.startsWith("/_split/") ||
+    u.pathname.startsWith("/_vendor/") ||
+    u.pathname.startsWith("/assets/") ||
+    u.pathname.startsWith("/token/_astro/") ||
+    u.pathname.startsWith("/token/fonts/") ||
+    u.pathname.startsWith("/token/brand/") ||
+    u.pathname === "/share-icon.png" ||
+    u.pathname === "/token-icon.png"
+  ) {
     e.respondWith(
       caches.open(CACHE_STATIC).then((c) =>
         c.match(req).then((hit) => hit || fetch(req).then((r) => {
           if (r && r.status === 200) c.put(req, r.clone());
           return r;
         }))
+      )
+    );
+    return;
+  }
+  if (u.pathname === "/token" || u.pathname === "/token/" || (u.pathname.startsWith("/token/") && u.pathname.endsWith("/"))) {
+    const key = u.pathname === "/token" ? "/token/" : u.pathname;
+    e.respondWith(
+      caches.open(CACHE_SHELL).then((c) =>
+        c.match(key).then((hit) => {
+          const net = fetch(req).then((r) => {
+            if (r && r.status === 200) c.put(key, r.clone());
+            return r;
+          }).catch(() => hit);
+          if (hit) {
+            e.waitUntil(net);
+            return hit;
+          }
+          return net;
+        })
       )
     );
     return;
