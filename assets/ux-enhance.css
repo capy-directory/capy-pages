@@ -308,10 +308,12 @@ html.theme-switching section.hero .hero-river {
 }
 section.hero .hero-river::before,
 section.hero .hero-river::after {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
   content: "";
   position: absolute;
   pointer-events: none;
-  will-change: transform, opacity;
 }
 section.hero .hero-river::before {
   inset: -20% -15% -10%;
@@ -334,7 +336,8 @@ section.hero .hero-search {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 16px 36px -14px rgba(0, 0, 0, 0.72);
 }
 section.hero .hero-search:hover,
-section.hero .hero-search:focus-within {
+section.hero .hero-search:focus-within,
+html[data-theme="light"] section.hero .hero-search:is(:hover, :focus-within) {
   border-color: rgba(255, 179, 95, 0.72);
   box-shadow: inset 0 1px 0 rgba(255, 226, 187, 0.18), 0 0 0 3px rgba(255, 145, 42, 0.14),
               0 12px 36px rgba(0, 0, 0, 0.32), 0 0 42px rgba(255, 139, 38, 0.18);
@@ -347,35 +350,21 @@ section.hero .hero-ask-btn:hover {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 4px 18px rgba(255, 122, 26, 0.32);
 }
 
+section.hero h1#page-title,
+section.hero .hero-copy,
+section.hero .hero-search,
+section.hero .hero-skill,
+section.hero .hero-dirlink {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes capyGoldSheen {
-    from { transform: translate3d(-4%, 2%, 0) scaleX(0.96); opacity: 0.52; }
-    to { transform: translate3d(4%, -2%, 0) scaleX(1.06); opacity: 0.94; }
-  }
-  @keyframes capyWaterGlide {
-    from { transform: translate3d(-16%, 2px, 0); opacity: 0.42; }
-    to { transform: translate3d(16%, -2px, 0); opacity: 0.88; }
-  }
-  @keyframes capyHeroRise {
-    from { opacity: 0.01; transform: translate3d(0, 6px, 0); }
-    to { opacity: 1; transform: none; }
-  }
-  section.hero .hero-river::before { animation: capyGoldSheen 10s ease-in-out infinite alternate; }
-  section.hero .hero-river::after { animation: capyWaterGlide 13s ease-in-out infinite alternate; }
   section.hero .hero-search { transition: border-color 200ms ease, box-shadow 200ms ease; }
   section.hero .hero-ask-btn { transition: transform 160ms ease, box-shadow 160ms ease; }
   section.hero .hero-ask-btn:hover { transform: translateY(-1px); }
   section.hero .hero-ask-btn:active { transform: scale(0.98); }
-
-  section.hero h1#page-title, section.hero .hero-copy, section.hero .hero-search,
-  section.hero .hero-skill, section.hero .hero-dirlink {
-    animation: capyHeroRise 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  section.hero h1#page-title { animation-delay: 0ms; }
-  section.hero .hero-copy { animation-delay: 45ms; }
-  section.hero .hero-search { animation-delay: 90ms; }
-  section.hero .hero-skill { animation-delay: 130ms; }
-  section.hero .hero-dirlink { animation-delay: 165ms; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -390,8 +379,41 @@ section.hero .hero-ask-btn:hover {
   }
 }
 
-/* Keep the link above the final 34px of the desktop fade in both themes. */
+/* Both themes share the full-width hero layout. */
+html[data-theme="light"] section.hero {
+  border-radius: 0;
+  border-bottom: 1px solid rgba(15, 17, 21, 0.12);
+  box-shadow: 0 10px 28px -18px rgba(15, 17, 21, 0.24);
+}
+html[data-theme="light"] section.hero::after {
+  filter: brightness(1.04) contrast(1.02) saturate(1.05);
+}
+html[data-theme="light"] section.hero .hero-search {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.34);
+}
+html[data-theme="light"] section.hero #hero-ask-input {
+  color: #111318;
+  -webkit-text-fill-color: #111318;
+}
+html[data-theme="light"] section.hero #hero-ask-input::placeholder {
+  color: rgba(17, 19, 24, 0.56);
+  -webkit-text-fill-color: currentColor;
+}
+html[data-theme="light"] section.hero .hero-dirlink {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
 @media (min-width: 769px) {
+  /* Keep the grid on the viewport axis with hidden or classic scrollbars. */
+  html:has(#view-directory:not([hidden])) { scrollbar-gutter: auto; }
+  .site-nav:has(+ #view-directory:not([hidden])) .nav-inner,
+  #view-directory > .page {
+    position: relative;
+    left: calc(50vw - 50%);
+  }
   section.hero {
     padding-top: clamp(64px, 6.2vw, 84px);
     padding-bottom: 38px;
@@ -409,12 +431,23 @@ section.hero .hero-ask-btn:hover {
       repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 44px),
       radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.6px) 0 0 / 28px 28px;
   }
-  html[data-theme="light"] section.hero .hero-dirlink { color: rgba(255, 255, 255, 0.88); }
-}
-
-/* Reserve the illustration on wide screens once the longest title fits beside it. */
-@media (min-width: 1360px) {
-  section.hero { padding-inline: 16px 44vw; }
+  html[data-theme="light"] section.hero::before {
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(255, 148, 46, 0.13), transparent 70%),
+      radial-gradient(ellipse 90% 70% at 50% 42%, rgba(14, 13, 12, 0.46), rgba(14, 13, 12, 0.30) 55%, transparent),
+      repeating-linear-gradient(0deg, rgba(255, 220, 166, 0.035) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, rgba(255, 220, 166, 0.035) 0 1px, transparent 1px 44px);
+  }
+  html[data-theme="light"] section.hero::after {
+    /* Keep the orange clear of the centered title as cover crops the artwork. */
+    right: clamp(-440px, 40vw - 880px, -16px);
+    top: -10%;
+    background-position: 82% 78%;
+  }
+  html[data-theme="light"] section.hero .hero-skill {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  }
+  html[data-theme="light"] .hero + .sec-head { margin-top: 40px; }
 }
 
 /* The shared shell uses two rows on mobile. Keep sticky offsets and hash
@@ -494,6 +527,12 @@ section.hero .hero-ask-btn:hover {
       linear-gradient(to top, var(--bg) 0px, rgba(7, 8, 10, 0) 32px, rgba(7, 8, 10, 0) 214px, #07080a 244px),
       radial-gradient(ellipse 80% 38% at 20% 10%, rgba(255, 146, 52, 0.08), transparent 70%);
   }
+  html[data-theme="light"] section.hero::before {
+    --hero-art-stops: 214px, #07080a 244px;
+    background:
+      linear-gradient(to top, transparent var(--hero-art-stops)),
+      radial-gradient(ellipse 80% 38% at 20% 10%, rgba(255, 146, 52, 0.08), transparent 70%);
+  }
   section.hero .hero-river { height: 152px; }
   section.hero > div { text-align: left; }
   section.hero h1#page-title {
@@ -569,6 +608,7 @@ section.hero .hero-ask-btn:hover {
   }
 
   .hero + .sec-head { margin-block: 20px 16px; }
+  html[data-theme="light"] .hero + .sec-head { margin-top: 24px; }
   .hero + .sec-head .sec-title { margin-top: 10px; }
   .hero + .sec-head .sec-lead { margin-top: 10px; line-height: 1.65; }
   .pfoot-sub-row { height: 54px; }
@@ -804,6 +844,9 @@ section.hero .hero-ask-btn:hover {
       linear-gradient(to top, var(--bg) 0px, rgba(7, 8, 10, 0) 26px, rgba(7, 8, 10, 0) 166px, #07080a 190px),
       radial-gradient(ellipse 80% 38% at 20% 10%, rgba(255, 146, 52, 0.08), transparent 70%);
   }
+  html[data-theme="light"] section.hero::before {
+    --hero-art-stops: 166px, #07080a 190px;
+  }
   section.hero .hero-river { height: 128px; }
 }
 @media (max-width: 460px) {
@@ -816,6 +859,9 @@ section.hero .hero-ask-btn:hover {
     background:
       linear-gradient(to top, var(--bg) 0px, rgba(7, 8, 10, 0) 22px, rgba(7, 8, 10, 0) 138px, #07080a 160px),
       radial-gradient(ellipse 80% 38% at 20% 10%, rgba(255, 146, 52, 0.08), transparent 70%);
+  }
+  html[data-theme="light"] section.hero::before {
+    --hero-art-stops: 138px, #07080a 160px;
   }
   section.hero .hero-river { height: 112px; }
 }
